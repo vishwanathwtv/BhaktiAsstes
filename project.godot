@@ -12,7 +12,7 @@ config_version=5
 
 config/name="26IN_BCCI"
 run/main_scene="uid://ke6601j12gxf"
-config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 0)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
@@ -40,7 +40,7 @@ project/assembly_name="26IN_BCCI"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/overlaygraphicsutility/plugin.cfg", "res://addons/team_sync/plugin.cfg")
+enabled=PackedStringArray("res://addons/overlaygraphicsutility/plugin.cfg", "res://addons/team_sync/plugin.cfg")
 
 [fabriq]
 
