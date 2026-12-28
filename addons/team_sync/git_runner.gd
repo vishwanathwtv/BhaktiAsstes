@@ -275,6 +275,30 @@ static func summarize_file_diff(rel_path: String, max_items: int = 25) -> Dictio
 	return _parse_diff_to_changes(raw, rel_path, file_lines, max_items)
 
 
+static func get_incoming_commits(branch: String, limit: int = 10) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if branch.is_empty() or not is_git_installed() or not has_git_repo():
+		return result
+	var sep := char(31)
+	var fmt := "%h" + sep + "%an" + sep + "%ar" + sep + "%s"
+	var log_res := run_git(PackedStringArray(["log", "HEAD..origin/%s" % branch, "-n", str(limit), "--format=" + fmt]), true)
+	if not log_res["ok"] or String(log_res["output"]).is_empty():
+		return result
+	for line in String(log_res["output"]).split("\n", false):
+		var parts := line.split(sep)
+		if parts.size() < 4:
+			continue
+		var chash := parts[0].strip_edges()
+		result.append({
+			"hash": chash,
+			"author": parts[1].strip_edges(),
+			"when": parts[2].strip_edges(),
+			"message": parts[3].strip_edges(),
+			"details": get_commit_details(chash),
+		})
+	return result
+
+
 static func get_commit_history(limit: int = 20, branch: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if not is_git_installed() or not has_git_repo():

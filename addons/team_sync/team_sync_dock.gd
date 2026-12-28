@@ -36,6 +36,12 @@ var _author_filter: OptionButton
 var _history_refresh_btn: Button
 var _history_box: VBoxContainer
 var _cached_history: Array[Dictionary] = []
+var _author_dialog: ConfirmationDialog
+var _dialog_author_edit: LineEdit
+var _dialog_msg_edit: LineEdit
+var _pull_dialog: AcceptDialog
+var _pull_summary_rtl: RichTextLabel
+var _pending_commit: Dictionary = {}
 
 
 func setup(plugin: EditorPlugin) -> void:
@@ -859,11 +865,6 @@ func _on_commit_and_submit_pressed() -> void:
 		_settings_btn.button_pressed = true
 		return
 
-	if String(_repo_info.get("user_name", "")).is_empty() or String(_repo_info.get("user_email", "")).is_empty():
-		_append_log("[color=red]Set your Name and Email in 'Setup' before committing.[/color]")
-		_settings_btn.button_pressed = true
-		return
-
 	var full_files := PackedStringArray()
 	var partial_files: Array[Dictionary] = []
 	for entry in _file_checks:
@@ -900,11 +901,91 @@ func _on_commit_and_submit_pressed() -> void:
 	if msg.is_empty():
 		msg = "Update Godot scenes"
 
-	var branch := String(_repo_info.get("branch", "master"))
-	_set_busy(true, "[color=#ffcc66]Committing & submitting to origin/%s...[/color]" % branch)
+	_pending_commit = {
+		"full_files": full_files,
+		"partial_files": partial_files,
+		"total_selected": total_selected,
+		"branch": String(_repo_info.get("branch", "main")),
+	}
+	_show_commit_author_dialog(String(_repo_info.get("user_name", "")), msg)
+
+
+func _show_commit_author_dialog(default_name: String, default_msg: String) -> void:
+	if _author_dialog == null:
+		_author_dialog = ConfirmationDialog.new()
+		_author_dialog.title = "Who is committing?"
+		_author_dialog.ok_button_text = "Commit & Push"
+		_author_dialog.min_size = Vector2i(380, 180)
+
+		var vbox := VBoxContainer.new()
+		vbox.add_theme_constant_override(&"separation", 6)
+		_author_dialog.add_child(vbox)
+
+		var lbl_who := Label.new()
+		lbl_who.text = "Your Name (kaun commit kar raha hai):"
+		vbox.add_child(lbl_who)
+
+		_dialog_author_edit = LineEdit.new()
+		_dialog_author_edit.placeholder_text = "Enter your name (e.g. Vishwanath, Rahul)"
+		vbox.add_child(_dialog_author_edit)
+
+		var lbl_msg := Label.new()
+		lbl_msg.text = "Commit Message:"
+		vbox.add_child(lbl_msg)
+
+		_dialog_msg_edit = LineEdit.new()
+		_dialog_msg_edit.placeholder_text = "What did you change?"
+		vbox.add_child(_dialog_msg_edit)
+
+		_author_dialog.confirmed.connect(_on_author_dialog_confirmed)
+		add_child(_author_dialog)
+
+	_dialog_author_edit.text = default_name
+	_dialog_msg_edit.text = default_msg
+	_author_dialog.popup_centered()
+	_dialog_author_edit.grab_focus()
+	_dialog_author_edit.select_all()
+
+
+func _on_author_dialog_confirmed() -> void:
+	var author_name := _dialog_author_edit.text.strip_edges()
+	if author_name.is_empty():
+		_append_log("[color=red]Name is required! Commit cancelled.[/color]")
+		return
+	var msg := _dialog_msg_edit.text.strip_edges()
+	if msg.is_empty():
+		msg = "Update Godot scenes"
+	_execute_commit_and_push(author_name, msg)
+
+
+func _make_fallback_email(author_name: String) -> String:
+	var slug := ""
+	for i in range(author_name.length()):
+		var c := author_name[i].to_lower()
+		if (c >= "a" and c <= "z") or (c >= "0" and c <= "9"):
+			slug += c
+	if slug.is_empty():
+		slug = "teammate"
+	return slug + "@team.local"
+
+
+func _execute_commit_and_push(author_name: String, msg: String) -> void:
+	var full_files: PackedStringArray = _pending_commit.get("full_files", PackedStringArray())
+	var partial_files: Array = _pending_commit.get("partial_files", [])
+	var total_selected := int(_pending_commit.get("total_selected", 0))
+	var branch := String(_pending_commit.get("branch", "main"))
+	var author_email := String(_repo_info.get("user_email", "")).strip_edges()
+	if author_email.is_empty() or author_name != String(_repo_info.get("user_name", "")).strip_edges():
+		author_email = _make_fallback_email(author_name)
+
+	_set_busy(true, "[color=#ffcc66][%s] Committing & submitting to origin/%s...[/color]" % [author_name, branch])
 	WorkerThreadPool.add_task(func() -> void:
 		var logs := PackedStringArray()
 		var ok := true
+		GitRunner.run_git(PackedStringArray(["config", "user.name", author_name]), true)
+		if String(_repo_info.get("user_email", "")).strip_edges().is_empty():
+			GitRunner.run_git(PackedStringArray(["config", "user.email", author_email]), true)
+
 		if not full_files.is_empty():
 			var add_args := PackedStringArray(["add", "--"])
 			add_args.append_array(full_files)
@@ -920,8 +1001,9 @@ func _on_commit_and_submit_pressed() -> void:
 					ok = false
 					break
 		if ok and total_selected > 0:
-			var c_res := GitRunner.run_git(PackedStringArray(["commit", "-m", msg]), true)
-			logs.append("[Commit]\n%s" % [String(c_res["output"]) if not String(c_res["output"]).is_empty() else "OK"])
+			var author_flag := "%s <%s>" % [author_name, author_email]
+			var c_res := GitRunner.run_git(PackedStringArray(["commit", "--author=" + author_flag, "-m", msg]), true)
+			logs.append("[Commit by %s]\n%s" % [author_name, String(c_res["output"]) if not String(c_res["output"]).is_empty() else "OK"])
 			if not c_res["ok"]:
 				ok = false
 		if ok:
@@ -932,7 +1014,7 @@ func _on_commit_and_submit_pressed() -> void:
 			logs.append("[Push to origin/%s]\n%s" % [branch, String(push_res["output"]) if not String(push_res["output"]).is_empty() else "OK"])
 			if not push_res["ok"]:
 				ok = false
-		call_deferred("_on_commit_finished", {"ok": ok, "log": "\n".join(logs)})
+		call_deferred("_on_commit_finished", {"ok": ok, "log": "\n".join(logs), "author": author_name})
 	)
 
 
@@ -941,10 +1023,42 @@ func _on_commit_finished(res: Dictionary) -> void:
 	_append_log(String(res["log"]))
 	if res["ok"]:
 		_commit_edit.text = ""
-		_append_log("[color=#66ee88]Submitted! Teammate can now click 'Pull / Get Updates'.[/color]")
+		_name_edit.text = String(res.get("author", _name_edit.text))
+		_append_log("[color=#66ee88]Submitted by %s! Teammate can now click 'Pull / Get Updates'.[/color]" % String(res.get("author", "")))
 	else:
 		_append_log("[color=red]Submit failed! Check log above (auth / conflict / remote URL).[/color]")
 	refresh_status()
+
+
+func _format_commits_bbcode(commits: Array[Dictionary]) -> String:
+	var out := PackedStringArray()
+	for c in commits:
+		out.append("[b][color=#66ddff]%s[/color][/b] [color=#aaaaaa](%s • %s)[/color] — %s" % [
+			String(c["author"]),
+			String(c["when"]),
+			String(c["hash"]),
+			String(c["message"]),
+		])
+		for d in c.get("details", []):
+			out.append("  [color=#ffe088][%s] %s[/color]" % [String(d["code"]), String(d["path"])])
+			for ch in d.get("changes", []):
+				out.append("    • %s" % String(ch.get("text", "")))
+	return "\n".join(out)
+
+
+func _show_pull_summary_popup(commits: Array[Dictionary]) -> void:
+	if _pull_dialog == null:
+		_pull_dialog = AcceptDialog.new()
+		_pull_dialog.title = "Teammate Updates Pulled"
+		_pull_dialog.min_size = Vector2i(460, 280)
+		_pull_summary_rtl = RichTextLabel.new()
+		_pull_summary_rtl.bbcode_enabled = true
+		_pull_summary_rtl.selection_enabled = true
+		_pull_summary_rtl.custom_minimum_size = Vector2(440, 220)
+		_pull_dialog.add_child(_pull_summary_rtl)
+		add_child(_pull_dialog)
+	_pull_summary_rtl.text = _format_commits_bbcode(commits)
+	_pull_dialog.popup_centered()
 
 
 func _on_check_updates_pressed() -> void:
@@ -956,19 +1070,28 @@ func _on_check_updates_pressed() -> void:
 		_settings_btn.button_pressed = true
 		return
 
+	var branch := String(_repo_info.get("branch", "main"))
 	_set_busy(true, "[color=#88ccff]Fetching updates from origin...[/color]")
-	GitRunner.run_git_async(PackedStringArray(["fetch", "origin"]), func(res: Dictionary) -> void:
-		_set_busy(false)
-		if not res["ok"]:
-			_append_log("[color=red]Fetch failed:\n%s[/color]" % String(res["output"]))
-		refresh_status()
-		var behind := int(_repo_info.get("behind", 0))
-		if res["ok"]:
-			if behind > 0:
-				_append_log("[color=#66ee88]%d new commit(s) ready to pull![/color]" % behind)
-			else:
-				_append_log("[color=#99bbff]Already up to date.[/color]")
+	WorkerThreadPool.add_task(func() -> void:
+		var fetch_res := GitRunner.run_git(PackedStringArray(["fetch", "origin"]), true)
+		var incoming: Array[Dictionary] = []
+		if fetch_res["ok"]:
+			incoming = GitRunner.get_incoming_commits(branch, 10)
+		call_deferred("_on_check_updates_finished", fetch_res, incoming)
 	)
+
+
+func _on_check_updates_finished(res: Dictionary, incoming: Array[Dictionary]) -> void:
+	_set_busy(false)
+	if not res["ok"]:
+		_append_log("[color=red]Fetch failed:\n%s[/color]" % String(res["output"]))
+		refresh_status()
+		return
+	refresh_status()
+	if not incoming.is_empty():
+		_append_log("[color=#66ee88]%d new commit(s) ready to pull:[/color]\n%s" % [incoming.size(), _format_commits_bbcode(incoming)])
+	else:
+		_append_log("[color=#99bbff]Already up to date.[/color]")
 
 
 func _on_pull_updates_pressed() -> void:
@@ -980,25 +1103,45 @@ func _on_pull_updates_pressed() -> void:
 		_settings_btn.button_pressed = true
 		return
 
-	var branch := String(_repo_info.get("branch", "master"))
+	var branch := String(_repo_info.get("branch", "main"))
 	var open_before: PackedStringArray = EditorInterface.get_open_scenes()
 
-	var steps: Array = [
-		{"label": "Fetch origin", "args": PackedStringArray(["fetch", "origin"])},
-		{"label": "Pull & rebase", "args": PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch])},
-	]
-
 	_set_busy(true, "[color=#66ee88]Pulling updates from origin/%s...[/color]" % branch)
-	GitRunner.run_sequence_async(steps, func(res: Dictionary) -> void:
-		_set_busy(false)
-		_append_log(String(res["log"]))
-		if res["ok"]:
-			_reload_updated_scenes(open_before)
-			_append_log("[color=#66ee88]Updated & reloaded Godot resources/scenes![/color]")
-		else:
-			_append_log("[color=red]Pull had conflicts or failed. Resolve conflicts or check credentials.[/color]")
-		refresh_status()
+	WorkerThreadPool.add_task(func() -> void:
+		var logs := PackedStringArray()
+		var fetch_res := GitRunner.run_git(PackedStringArray(["fetch", "origin"]), true)
+		logs.append("[Fetch origin]\n%s" % (String(fetch_res["output"]) if not String(fetch_res["output"]).is_empty() else "OK"))
+		if not fetch_res["ok"]:
+			call_deferred("_on_pull_finished", {"ok": false, "log": "\n".join(logs), "incoming": [], "open_before": open_before})
+			return
+		var incoming := GitRunner.get_incoming_commits(branch, 10)
+		var pull_res := GitRunner.run_git(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), true)
+		logs.append("[Pull & rebase]\n%s" % (String(pull_res["output"]) if not String(pull_res["output"]).is_empty() else "OK"))
+		call_deferred("_on_pull_finished", {
+			"ok": pull_res["ok"],
+			"log": "\n".join(logs),
+			"incoming": incoming,
+			"open_before": open_before,
+		})
 	)
+
+
+func _on_pull_finished(res: Dictionary) -> void:
+	_set_busy(false)
+	_append_log(String(res["log"]))
+	var incoming: Array[Dictionary] = []
+	for item in res.get("incoming", []):
+		incoming.append(item)
+	if res["ok"]:
+		_reload_updated_scenes(res.get("open_before", PackedStringArray()))
+		if not incoming.is_empty():
+			_append_log("[color=#66ee88]Pulled teammate commits:[/color]\n%s" % _format_commits_bbcode(incoming))
+			_show_pull_summary_popup(incoming)
+		else:
+			_append_log("[color=#66ee88]Already up to date & scenes synced![/color]")
+	else:
+		_append_log("[color=red]Pull had conflicts or failed. Resolve conflicts or check credentials.[/color]")
+	refresh_status()
 
 
 func _reload_updated_scenes(open_scenes: PackedStringArray) -> void:
