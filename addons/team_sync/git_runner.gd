@@ -108,8 +108,6 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 		logs.append("[Set user.name]\n%s" % (String(name_res["output"]) if not String(name_res["output"]).is_empty() else "OK"))
 		if not name_res["ok"]:
 			ok = false
-		if url.contains("github.com"):
-			run_git(PackedStringArray(["config", "--local", "credential.https://github.com.username", uname]), true)
 
 	if not uemail.is_empty():
 		var email_res := run_git(PackedStringArray(["config", "user.email", uemail]), true)
@@ -251,11 +249,7 @@ static func inspect_repo() -> Dictionary:
 	}
 
 
-static func _get_raw_diff(rel_path: String) -> String:
-	var diff_res := run_git(PackedStringArray(["diff", "HEAD", "--no-color", "--unified=2", "--", rel_path]), false)
-	if not diff_res["ok"] or String(diff_res["output"]).is_empty():
-		diff_res = run_git(PackedStringArray(["diff", "--no-color", "--unified=2", "--", rel_path]), false)
-	var raw := String(diff_res["output"])
+static func _clean_diff_text(raw: String) -> String:
 	var cleaned := PackedStringArray()
 	for line in raw.split("\n"):
 		var s := line.strip_edges(false, true)
@@ -265,18 +259,127 @@ static func _get_raw_diff(rel_path: String) -> String:
 	return "\n".join(cleaned)
 
 
+static func _get_raw_diff(rel_path: String) -> String:
+	var diff_res := run_git(PackedStringArray(["diff", "HEAD", "--no-color", "--unified=2", "--", rel_path]), false)
+	if not diff_res["ok"] or String(diff_res["output"]).is_empty():
+		diff_res = run_git(PackedStringArray(["diff", "--no-color", "--unified=2", "--", rel_path]), false)
+	return _clean_diff_text(String(diff_res["output"]))
+
+
 static func summarize_file_diff(rel_path: String, max_items: int = 25) -> Dictionary:
 	var raw := _get_raw_diff(rel_path)
 	if raw.is_empty():
 		return {"changes": [], "is_binary": false}
+	var is_tscn := rel_path.to_lower().ends_with(".tscn") or rel_path.to_lower().ends_with(".tres")
+	var file_lines := _read_file_lines(get_repo_root() + "/" + rel_path) if is_tscn else PackedStringArray()
+	return _parse_diff_to_changes(raw, rel_path, file_lines, max_items)
+
+
+static func get_commit_history(limit: int = 20, branch: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not is_git_installed() or not has_git_repo():
+		return result
+
+	var remote_hashes := {}
+	if not branch.is_empty():
+		var rlog := run_git(PackedStringArray(["log", "-n", str(limit), "--format=%h", "origin/%s" % branch]), true)
+		if rlog["ok"]:
+			for h in String(rlog["output"]).split("\n", false):
+				remote_hashes[h.strip_edges()] = true
+
+	var sep := char(31)
+	var fmt := "%h" + sep + "%an" + sep + "%ae" + sep + "%ar" + sep + "%s"
+	var log_res := run_git(PackedStringArray(["log", "--all", "-n", str(limit), "--format=" + fmt]), true)
+	if not log_res["ok"] or String(log_res["output"]).is_empty():
+		return result
+
+	for line in String(log_res["output"]).split("\n", false):
+		var parts := line.split(sep)
+		if parts.size() < 5:
+			continue
+		var chash := parts[0].strip_edges()
+		result.append({
+			"hash": chash,
+			"author": parts[1].strip_edges(),
+			"email": parts[2].strip_edges(),
+			"when": parts[3].strip_edges(),
+			"message": parts[4].strip_edges(),
+			"on_remote": remote_hashes.has(chash),
+		})
+	return result
+
+
+static func get_commit_details(commit_hash: String) -> Array[Dictionary]:
+	var details: Array[Dictionary] = []
+	if commit_hash.is_empty():
+		return details
+
+	var files_res := run_git(PackedStringArray(["diff-tree", "--no-commit-id", "--name-status", "-r", "--root", commit_hash]), false)
+	if not files_res["ok"] or String(files_res["output"]).is_empty():
+		return details
+
+	var entries: Array[Dictionary] = []
+	for raw_line in String(files_res["output"]).split("\n", false):
+		var line := raw_line.strip_edges()
+		if line.is_empty():
+			continue
+		var tab := line.find("\t")
+		if tab == -1:
+			continue
+		var code := line.substr(0, tab).strip_edges()
+		var fpath := line.substr(tab + 1).strip_edges()
+		if code.begins_with("R") or code.begins_with("C"):
+			var tab2 := fpath.find("\t")
+			if tab2 != -1:
+				fpath = fpath.substr(tab2 + 1).strip_edges()
+		entries.append({"code": code, "path": fpath})
+
+	if entries.size() > 25:
+		details.append({
+			"code": "BULK",
+			"path": "%d files changed in this commit" % entries.size(),
+			"changes": [{"id": 0, "text": "Bulk/initial commit — individual file diffs omitted", "kind": "info", "diff_indices": PackedInt32Array()}],
+		})
+		return details
+
+	for entry in entries:
+		var fpath := String(entry["path"])
+		var code := String(entry["code"])
+		var change_texts: Array[Dictionary] = []
+		if code == "A":
+			change_texts.append({"id": 0, "text": "Added new file", "kind": "add_node", "diff_indices": PackedInt32Array()})
+		elif code == "D":
+			change_texts.append({"id": 0, "text": "Deleted file", "kind": "remove_node", "diff_indices": PackedInt32Array()})
+		else:
+			var show_res := run_git(PackedStringArray(["show", "--no-color", "--unified=2", "--format=", commit_hash, "--", fpath]), false)
+			var raw := _clean_diff_text(String(show_res["output"]))
+			if not raw.is_empty():
+				var is_tscn := fpath.to_lower().ends_with(".tscn") or fpath.to_lower().ends_with(".tres")
+				var file_lines := PackedStringArray()
+				if is_tscn:
+					var blob_res := run_git(PackedStringArray(["show", "%s:%s" % [commit_hash, fpath]]), false)
+					if blob_res["ok"]:
+						file_lines = String(blob_res["output"]).split("\n")
+				var parsed := _parse_diff_to_changes(raw, fpath, file_lines, 15)
+				change_texts = parsed["changes"]
+		details.append({
+			"code": code,
+			"path": fpath,
+			"changes": change_texts,
+		})
+	return details
+
+
+static func _parse_diff_to_changes(raw: String, rel_path: String, file_lines: PackedStringArray, max_items: int = 25) -> Dictionary:
+	if raw.is_empty():
+		return {"changes": [], "is_binary": false}
 
 	var is_tscn := rel_path.to_lower().ends_with(".tscn") or rel_path.to_lower().ends_with(".tres")
-	var file_lines := PackedStringArray()
 	var old_ext_map := {}
 	var new_ext_map := {}
 	if is_tscn:
-		file_lines = _read_file_lines(get_repo_root() + "/" + rel_path)
-		_collect_ext_resources(file_lines, new_ext_map)
+		if not file_lines.is_empty():
+			_collect_ext_resources(file_lines, new_ext_map)
 		_collect_ext_resources_from_diff(raw, old_ext_map, new_ext_map)
 
 	var changes: Array[Dictionary] = []

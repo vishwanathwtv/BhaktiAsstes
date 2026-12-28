@@ -28,6 +28,14 @@ var _pull_btn: Button
 var _log_box: RichTextLabel
 var _remote_info_lbl: Label
 var _initial_log_shown: bool = false
+var _sync_tab_btn: Button
+var _history_tab_btn: Button
+var _sync_container: VBoxContainer
+var _history_container: VBoxContainer
+var _author_filter: OptionButton
+var _history_refresh_btn: Button
+var _history_box: VBoxContainer
+var _cached_history: Array[Dictionary] = []
 
 
 func setup(plugin: EditorPlugin) -> void:
@@ -132,22 +140,56 @@ func _build_ui() -> void:
 
 	add_child(HSeparator.new())
 
+	# Mode switcher: Sync & Commit vs Who Changed What
+	var tab_row := HBoxContainer.new()
+	tab_row.add_theme_constant_override(&"separation", 6)
+	add_child(tab_row)
+
+	_sync_tab_btn = Button.new()
+	_sync_tab_btn.text = "Sync & Commit"
+	_sync_tab_btn.toggle_mode = true
+	_sync_tab_btn.button_pressed = true
+	_sync_tab_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sync_tab_btn.pressed.connect(func() -> void: _switch_tab(false))
+	tab_row.add_child(_sync_tab_btn)
+
+	_history_tab_btn = Button.new()
+	_history_tab_btn.text = "Who Changed What"
+	_history_tab_btn.toggle_mode = true
+	_history_tab_btn.button_pressed = false
+	_history_tab_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_history_tab_btn.modulate = Color(0.75, 0.90, 1.0)
+	_history_tab_btn.pressed.connect(func() -> void: _switch_tab(true))
+	tab_row.add_child(_history_tab_btn)
+
+	_sync_container = VBoxContainer.new()
+	_sync_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_sync_container.add_theme_constant_override(&"separation", 6)
+	add_child(_sync_container)
+
+	_history_container = VBoxContainer.new()
+	_history_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_history_container.add_theme_constant_override(&"separation", 6)
+	_history_container.visible = false
+	add_child(_history_container)
+	_build_history_ui()
+
 	# 4. Receiver Bar (Check Updates + Pull & Auto-Reload Open Scenes)
 	var recv_hdr := Label.new()
 	recv_hdr.text = "Get Teammate Updates (Pull)"
 	recv_hdr.modulate = Color(0.62, 0.94, 0.72)
-	add_child(recv_hdr)
+	_sync_container.add_child(recv_hdr)
 
 	_remote_info_lbl = Label.new()
 	_remote_info_lbl.text = "Click 'Check Updates' to see new commits."
 	_remote_info_lbl.clip_text = true
 	_remote_info_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_remote_info_lbl.modulate = Color(0.76, 0.82, 0.9)
-	add_child(_remote_info_lbl)
+	_sync_container.add_child(_remote_info_lbl)
 
 	var pull_row := HBoxContainer.new()
 	pull_row.add_theme_constant_override(&"separation", 6)
-	add_child(pull_row)
+	_sync_container.add_child(pull_row)
 
 	_check_btn = Button.new()
 	_check_btn.text = "Check Updates"
@@ -162,12 +204,12 @@ func _build_ui() -> void:
 	_pull_btn.pressed.connect(_on_pull_updates_pressed)
 	pull_row.add_child(_pull_btn)
 
-	add_child(HSeparator.new())
+	_sync_container.add_child(HSeparator.new())
 
 	# 5. Changed Files Section (Sender)
 	var files_bar := HBoxContainer.new()
 	files_bar.add_theme_constant_override(&"separation", 4)
-	add_child(files_bar)
+	_sync_container.add_child(files_bar)
 
 	_files_header_lbl = Label.new()
 	_files_header_lbl.text = "Edited Files (0)"
@@ -201,7 +243,7 @@ func _build_ui() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(0, 210)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(scroll)
+	_sync_container.add_child(scroll)
 
 	_files_box = VBoxContainer.new()
 	_files_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -211,29 +253,236 @@ func _build_ui() -> void:
 	# 6. Commit & Submit (Push) Section
 	_commit_edit = LineEdit.new()
 	_commit_edit.placeholder_text = "Commit message (e.g. Updated FF_BowlingCard layout)"
-	add_child(_commit_edit)
+	_sync_container.add_child(_commit_edit)
 
 	_submit_btn = Button.new()
 	_submit_btn.text = "Commit & Submit (Push)"
 	_submit_btn.custom_minimum_size = Vector2(0, 34)
 	_submit_btn.modulate = Color(1.0, 0.78, 0.45)
 	_submit_btn.pressed.connect(_on_commit_and_submit_pressed)
-	add_child(_submit_btn)
+	_sync_container.add_child(_submit_btn)
 
-	add_child(HSeparator.new())
+	_sync_container.add_child(HSeparator.new())
 
 	# 7. Output / Recent Activity Log
 	var log_hdr := Label.new()
 	log_hdr.text = "Sync Log & Recent Commits"
 	log_hdr.modulate = Color(0.75, 0.80, 0.90)
-	add_child(log_hdr)
+	_sync_container.add_child(log_hdr)
 
 	_log_box = RichTextLabel.new()
 	_log_box.custom_minimum_size = Vector2(0, 130)
 	_log_box.bbcode_enabled = true
 	_log_box.scroll_following = true
 	_log_box.selection_enabled = true
-	add_child(_log_box)
+	_sync_container.add_child(_log_box)
+
+
+func _build_history_ui() -> void:
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override(&"separation", 6)
+	_history_container.add_child(bar)
+
+	var flbl := Label.new()
+	flbl.text = "Teammate:"
+	bar.add_child(flbl)
+
+	_author_filter = OptionButton.new()
+	_author_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_author_filter.add_item("All Teammates")
+	_author_filter.item_selected.connect(func(_idx: int) -> void: _render_history_list())
+	bar.add_child(_author_filter)
+
+	_history_refresh_btn = Button.new()
+	_history_refresh_btn.text = "Fetch & Refresh"
+	_history_refresh_btn.pressed.connect(_refresh_team_history)
+	bar.add_child(_history_refresh_btn)
+
+	var hscroll := ScrollContainer.new()
+	hscroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_history_container.add_child(hscroll)
+
+	_history_box = VBoxContainer.new()
+	_history_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_history_box.add_theme_constant_override(&"separation", 6)
+	hscroll.add_child(_history_box)
+
+
+func _switch_tab(show_history: bool) -> void:
+	if _sync_tab_btn:
+		_sync_tab_btn.set_pressed_no_signal(not show_history)
+	if _history_tab_btn:
+		_history_tab_btn.set_pressed_no_signal(show_history)
+	if _sync_container:
+		_sync_container.visible = not show_history
+	if _history_container:
+		_history_container.visible = show_history
+	if show_history:
+		_load_history_local()
+
+
+func _refresh_team_history() -> void:
+	if _busy:
+		return
+	var remote := String(_repo_info.get("remote_url", ""))
+	if remote.is_empty():
+		_load_history_local()
+		return
+	if _history_refresh_btn:
+		_history_refresh_btn.disabled = true
+	GitRunner.run_git_async(PackedStringArray(["fetch", "origin"]), func(_res: Dictionary) -> void:
+		if _history_refresh_btn:
+			_history_refresh_btn.disabled = false
+		_load_history_local()
+	)
+
+
+func _load_history_local() -> void:
+	var branch := String(_repo_info.get("branch", "main"))
+	_cached_history = GitRunner.get_commit_history(25, branch)
+	var prev_selected := "All Teammates"
+	if _author_filter and _author_filter.selected >= 0:
+		prev_selected = _author_filter.get_item_text(_author_filter.selected)
+
+	var authors := {}
+	for c in _cached_history:
+		authors[String(c["author"])] = true
+
+	if _author_filter:
+		_author_filter.clear()
+		_author_filter.add_item("All Teammates")
+		var sorted_authors := authors.keys()
+		sorted_authors.sort()
+		var sel_idx := 0
+		for a in sorted_authors:
+			_author_filter.add_item(String(a))
+			if String(a) == prev_selected:
+				sel_idx = _author_filter.item_count - 1
+		_author_filter.select(sel_idx)
+
+	_render_history_list()
+
+
+func _render_history_list() -> void:
+	if _history_box == null:
+		return
+	for ch in _history_box.get_children():
+		ch.queue_free()
+
+	var chosen_author := "All Teammates"
+	if _author_filter and _author_filter.selected >= 0:
+		chosen_author = _author_filter.get_item_text(_author_filter.selected)
+
+	var shown := 0
+	for c in _cached_history:
+		var author := String(c["author"])
+		if chosen_author != "All Teammates" and author != chosen_author:
+			continue
+		shown += 1
+
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_history_box.add_child(card)
+
+		var cvbox := VBoxContainer.new()
+		cvbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cvbox.add_theme_constant_override(&"separation", 3)
+		card.add_child(cvbox)
+
+		var hrow := HBoxContainer.new()
+		hrow.add_theme_constant_override(&"separation", 6)
+		cvbox.add_child(hrow)
+
+		var who_lbl := Label.new()
+		who_lbl.text = "%s  •  %s" % [author, String(c["when"])]
+		who_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		who_lbl.modulate = Color(0.68, 0.92, 1.0)
+		hrow.add_child(who_lbl)
+
+		var badge_lbl := Label.new()
+		badge_lbl.text = "%s [%s]" % [String(c["hash"]), "GitHub" if bool(c["on_remote"]) else "Local"]
+		badge_lbl.modulate = Color(0.62, 0.96, 0.72) if bool(c["on_remote"]) else Color(1.0, 0.78, 0.45)
+		badge_lbl.add_theme_font_size_override(&"font_size", 11)
+		hrow.add_child(badge_lbl)
+
+		var msg_lbl := Label.new()
+		msg_lbl.text = String(c["message"])
+		msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		msg_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cvbox.add_child(msg_lbl)
+
+		var details_box := VBoxContainer.new()
+		details_box.visible = false
+		details_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		details_box.add_theme_constant_override(&"separation", 2)
+		cvbox.add_child(details_box)
+
+		var chash := String(c["hash"])
+		var btn := Button.new()
+		btn.text = "See Changes"
+		btn.toggle_mode = true
+		btn.pressed.connect(func() -> void: _on_toggle_commit_details(btn, details_box, chash))
+		cvbox.add_child(btn)
+
+	if shown == 0:
+		var empty_lbl := Label.new()
+		empty_lbl.text = "No commits found yet."
+		empty_lbl.modulate = Color(0.7, 0.72, 0.78)
+		_history_box.add_child(empty_lbl)
+
+
+func _on_toggle_commit_details(btn: Button, details_box: VBoxContainer, chash: String) -> void:
+	if not btn.button_pressed:
+		details_box.visible = false
+		btn.text = "See Changes"
+		return
+
+	details_box.visible = true
+	if details_box.get_child_count() > 0:
+		btn.text = "Hide Changes"
+		return
+
+	btn.disabled = true
+	btn.text = "Loading..."
+	var btn_ref := weakref(btn)
+	var box_ref := weakref(details_box)
+	WorkerThreadPool.add_task(func() -> void:
+		var details := GitRunner.get_commit_details(chash)
+		call_deferred("_populate_commit_details", btn_ref, box_ref, details)
+	)
+
+
+func _populate_commit_details(btn_ref: WeakRef, box_ref: WeakRef, details: Array[Dictionary]) -> void:
+	var btn = btn_ref.get_ref()
+	var box = box_ref.get_ref()
+	if btn != null and is_instance_valid(btn):
+		btn.disabled = false
+		btn.text = "Hide Changes"
+	if box == null or not is_instance_valid(box):
+		return
+
+	if details.is_empty():
+		var l := Label.new()
+		l.text = "• No file diff available"
+		l.add_theme_font_size_override(&"font_size", 11)
+		box.add_child(l)
+		return
+
+	for d in details:
+		var f_lbl := Label.new()
+		f_lbl.text = "[%s] %s" % [String(d["code"]), String(d["path"])]
+		f_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		f_lbl.add_theme_font_size_override(&"font_size", 11)
+		f_lbl.modulate = Color(1.0, 0.88, 0.58)
+		box.add_child(f_lbl)
+
+		for ch in d.get("changes", []):
+			var c_lbl := Label.new()
+			c_lbl.text = "   • " + String(ch.get("text", ""))
+			c_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			c_lbl.add_theme_font_size_override(&"font_size", 11)
+			c_lbl.modulate = Color(0.78, 0.88, 1.0)
+			box.add_child(c_lbl)
 
 
 func _set_busy(busy: bool, msg: String = "") -> void:
