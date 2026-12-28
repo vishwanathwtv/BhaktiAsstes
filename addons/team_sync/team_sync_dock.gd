@@ -256,13 +256,28 @@ func refresh_status() -> void:
 	if _busy:
 		return
 	_repo_info = GitRunner.inspect_repo()
-	var branch := String(_repo_info.get("branch", "master"))
+	var git_installed := bool(_repo_info.get("git_installed", true))
+	var has_git := bool(_repo_info.get("has_git", true))
+	var branch := String(_repo_info.get("branch", "main"))
 	var remote := String(_repo_info.get("remote_url", ""))
+	var default_remote := String(_repo_info.get("default_remote_url", ""))
 	var ahead := int(_repo_info.get("ahead", 0))
 	var behind := int(_repo_info.get("behind", 0))
 
 	_branch_lbl.text = "Branch: %s" % branch
-	if remote.is_empty():
+	if not git_installed:
+		_remote_lbl.text = "Git is NOT installed on this PC! Install Git for Windows (git-scm.com)."
+		_remote_lbl.modulate = Color(1.0, 0.42, 0.42)
+		_sync_badge.text = "No Git"
+		_sync_badge.modulate = Color(1.0, 0.42, 0.42)
+	elif not has_git:
+		_remote_lbl.text = "Git not linked on this PC! Click 'Save Repo & Identity' in Setup."
+		_remote_lbl.modulate = Color(1.0, 0.65, 0.38)
+		_sync_badge.text = "Not Linked"
+		_sync_badge.modulate = Color(1.0, 0.65, 0.38)
+		if not _settings_panel.visible:
+			_settings_btn.button_pressed = true
+	elif remote.is_empty():
 		_remote_lbl.text = "Remote: Not set (click Setup to add GitHub/GitLab URL)"
 		_remote_lbl.modulate = Color(1.0, 0.58, 0.45)
 		_sync_badge.text = "No Remote"
@@ -275,15 +290,22 @@ func refresh_status() -> void:
 		_sync_badge.text = "Push:%d | Pull:%d" % [ahead, behind]
 		_sync_badge.modulate = Color(0.65, 1.0, 0.75) if behind > 0 else Color(0.78, 0.86, 1.0)
 
-	if _remote_edit.text.is_empty() and not remote.is_empty():
-		_remote_edit.text = remote
+	if _remote_edit.text.is_empty():
+		if not remote.is_empty():
+			_remote_edit.text = remote
+		elif not default_remote.is_empty():
+			_remote_edit.text = default_remote
 	if _name_edit.text.is_empty():
 		_name_edit.text = String(_repo_info.get("user_name", ""))
 	if _email_edit.text.is_empty():
 		_email_edit.text = String(_repo_info.get("user_email", ""))
 
 	var rem_commit := String(_repo_info.get("last_remote_commit", ""))
-	if not rem_commit.is_empty():
+	if not git_installed:
+		_remote_info_lbl.text = "Install Git for Windows first, then restart Godot."
+	elif not has_git:
+		_remote_info_lbl.text = "Enter Name/Email above & click 'Save Repo & Identity' to link this folder."
+	elif not rem_commit.is_empty():
 		_remote_info_lbl.text = "Latest remote: %s" % rem_commit
 	elif remote.is_empty():
 		_remote_info_lbl.text = "Add GitHub/GitLab URL in Setup first."
@@ -520,10 +542,12 @@ func _on_revert_file_pressed(btn: Button, rel_path: String) -> void:
 	if btn.text == "Revert":
 		btn.text = "Sure?"
 		btn.modulate = Color(1.0, 0.4, 0.4)
+		var btn_ref := weakref(btn)
 		get_tree().create_timer(4.0).timeout.connect(func() -> void:
-			if is_instance_valid(btn) and btn.text == "Sure?":
-				btn.text = "Revert"
-				btn.modulate = Color(1.0, 0.72, 0.72)
+			var b = btn_ref.get_ref()
+			if b != null and is_instance_valid(b) and b.text == "Sure?":
+				b.text = "Revert"
+				b.modulate = Color(1.0, 0.72, 0.72)
 		)
 		return
 
@@ -549,33 +573,28 @@ func _on_save_config_pressed() -> void:
 	var url := _remote_edit.text.strip_edges()
 	var uname := _name_edit.text.strip_edges()
 	var uemail := _email_edit.text.strip_edges()
-	var steps: Array = []
+	var default_branch := String(_repo_info.get("default_branch", "main"))
 
-	if not url.is_empty():
-		var existing := String(_repo_info.get("remote_url", ""))
-		if existing.is_empty():
-			steps.append({"label": "Add origin", "args": PackedStringArray(["remote", "add", "origin", url])})
-		else:
-			steps.append({"label": "Update origin", "args": PackedStringArray(["remote", "set-url", "origin", url])})
-		steps.append({"label": "Auto upstream", "args": PackedStringArray(["config", "push.autoSetupRemote", "true"])})
-	if not uname.is_empty():
-		steps.append({"label": "Set user.name", "args": PackedStringArray(["config", "user.name", uname])})
-	if not uemail.is_empty():
-		steps.append({"label": "Set user.email", "args": PackedStringArray(["config", "user.email", uemail])})
-
-	if steps.is_empty():
+	if url.is_empty() and uname.is_empty() and uemail.is_empty():
 		_append_log("[color=yellow]Enter Remote URL or Name/Email first.[/color]")
 		return
 
-	_set_busy(true, "[color=#88ccff]Saving Git configuration...[/color]")
-	GitRunner.run_sequence_async(steps, func(res: Dictionary) -> void:
-		_set_busy(false)
-		_append_log(String(res["log"]))
-		if res["ok"]:
-			_append_log("[color=#66ee88]Configuration saved![/color]")
-			_settings_btn.button_pressed = false
-		refresh_status()
+	_set_busy(true, "[color=#88ccff]Linking & saving Git configuration...[/color]")
+	WorkerThreadPool.add_task(func() -> void:
+		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail)
+		call_deferred("_on_save_config_finished", res)
 	)
+
+
+func _on_save_config_finished(res: Dictionary) -> void:
+	_set_busy(false)
+	_append_log(String(res.get("log", "")))
+	if res.get("ok", false):
+		_append_log("[color=#66ee88]Repository linked & configuration saved![/color]")
+		_settings_btn.button_pressed = false
+	else:
+		_append_log("[color=red]Setup failed. Check Git installation, URL, or internet/auth.[/color]")
+	refresh_status()
 
 
 func _on_commit_and_submit_pressed() -> void:

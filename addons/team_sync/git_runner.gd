@@ -58,11 +58,117 @@ static func run_sequence_async(steps: Array, on_done: Callable) -> void:
 	)
 
 
+static func load_shared_config() -> Dictionary:
+	var cfg_path := get_repo_root() + "/addons/team_sync/team_sync.json"
+	if not FileAccess.file_exists(cfg_path):
+		return {}
+	var f := FileAccess.open(cfg_path, FileAccess.READ)
+	if f == null:
+		return {}
+	var parsed = JSON.parse_string(f.get_as_text())
+	f.close()
+	return parsed if parsed is Dictionary else {}
+
+
+static func is_git_installed() -> bool:
+	var out := []
+	var code := OS.execute("git", PackedStringArray(["--version"]), out, true)
+	return code == 0
+
+
+static func has_git_repo() -> bool:
+	return DirAccess.dir_exists_absolute(get_repo_root() + "/.git")
+
+
+static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String) -> Dictionary:
+	var logs := PackedStringArray()
+	var ok := true
+	if not is_git_installed():
+		return {"ok": false, "log": "Git is not installed on this PC. Install Git for Windows (git-scm.com) and restart Godot."}
+
+	if not has_git_repo():
+		var init_res := run_git(PackedStringArray(["init"]), true)
+		logs.append("[Initialize Git]\n%s" % (String(init_res["output"]) if not String(init_res["output"]).is_empty() else "OK"))
+		if not init_res["ok"]:
+			return {"ok": false, "log": "\n".join(logs)}
+		if not default_branch.is_empty():
+			run_git(PackedStringArray(["symbolic-ref", "HEAD", "refs/heads/" + default_branch]), true)
+
+	if not url.is_empty():
+		var rem_check := run_git(PackedStringArray(["remote", "get-url", "origin"]), true)
+		var rem_args := PackedStringArray(["remote", "set-url", "origin", url]) if rem_check["ok"] else PackedStringArray(["remote", "add", "origin", url])
+		var rem_res := run_git(rem_args, true)
+		logs.append("[%s]\n%s" % ["Update origin" if rem_check["ok"] else "Add origin", String(rem_res["output"]) if not String(rem_res["output"]).is_empty() else "OK"])
+		if not rem_res["ok"]:
+			ok = false
+		run_git(PackedStringArray(["config", "push.autoSetupRemote", "true"]), true)
+
+	if not uname.is_empty():
+		var name_res := run_git(PackedStringArray(["config", "user.name", uname]), true)
+		logs.append("[Set user.name]\n%s" % (String(name_res["output"]) if not String(name_res["output"]).is_empty() else "OK"))
+		if not name_res["ok"]:
+			ok = false
+		if url.contains("github.com"):
+			run_git(PackedStringArray(["config", "--local", "credential.https://github.com.username", uname]), true)
+
+	if not uemail.is_empty():
+		var email_res := run_git(PackedStringArray(["config", "user.email", uemail]), true)
+		logs.append("[Set user.email]\n%s" % (String(email_res["output"]) if not String(email_res["output"]).is_empty() else "OK"))
+		if not email_res["ok"]:
+			ok = false
+
+	# If local repo has no commits yet and origin is set, fetch & link index to origin/<branch> without touching local edits
+	var head_res := run_git(PackedStringArray(["rev-parse", "--verify", "HEAD"]), true)
+	if ok and not head_res["ok"] and not url.is_empty():
+		var target_branch := default_branch if not default_branch.is_empty() else "main"
+		var fetch_res := run_git(PackedStringArray(["fetch", "origin", target_branch]), true)
+		logs.append("[Fetch origin/%s]\n%s" % [target_branch, String(fetch_res["output"]) if not String(fetch_res["output"]).is_empty() else "OK"])
+		if fetch_res["ok"]:
+			var gitignore_path := get_repo_root() + "/.gitignore"
+			if not FileAccess.file_exists(gitignore_path):
+				run_git(PackedStringArray(["checkout", "origin/" + target_branch, "--", ".gitignore"]), true)
+			var reset_res := run_git(PackedStringArray(["reset", "--mixed", "origin/" + target_branch]), true)
+			logs.append("[Link to origin/%s]\n%s" % [target_branch, String(reset_res["output"]) if not String(reset_res["output"]).is_empty() else "OK"])
+			if reset_res["ok"]:
+				run_git(PackedStringArray(["branch", "-u", "origin/" + target_branch, target_branch]), true)
+		else:
+			ok = false
+
+	return {"ok": ok, "log": "\n".join(logs)}
+
+
 static func inspect_repo() -> Dictionary:
+	var shared := load_shared_config()
+	var default_remote := String(shared.get("remote_url", ""))
+	var default_branch := String(shared.get("branch", "main"))
+	if default_branch.is_empty():
+		default_branch = "main"
+
+	var git_ok := is_git_installed()
+	var repo_ok := has_git_repo() if git_ok else false
+
+	if not git_ok or not repo_ok:
+		return {
+			"ok": false,
+			"git_installed": git_ok,
+			"has_git": repo_ok,
+			"branch": default_branch,
+			"default_remote_url": default_remote,
+			"default_branch": default_branch,
+			"remote_url": "",
+			"user_name": "",
+			"user_email": "",
+			"ahead": 0,
+			"behind": 0,
+			"last_remote_commit": "",
+			"files": [],
+			"recent_commits": PackedStringArray(),
+		}
+
 	var branch_res := run_git(PackedStringArray(["rev-parse", "--abbrev-ref", "HEAD"]), true)
-	var branch := String(branch_res["output"]) if branch_res["ok"] else "master"
+	var branch := String(branch_res["output"]) if branch_res["ok"] else default_branch
 	if branch.is_empty() or branch == "HEAD":
-		branch = "master"
+		branch = default_branch
 
 	var remote_res := run_git(PackedStringArray(["remote", "get-url", "origin"]), true)
 	var remote_url := String(remote_res["output"]) if remote_res["ok"] else ""
@@ -129,7 +235,11 @@ static func inspect_repo() -> Dictionary:
 
 	return {
 		"ok": branch_res["ok"],
+		"git_installed": git_ok,
+		"has_git": repo_ok,
 		"branch": branch,
+		"default_remote_url": default_remote,
+		"default_branch": default_branch,
 		"remote_url": remote_url,
 		"user_name": String(name_res["output"]) if name_res["ok"] else "",
 		"user_email": String(email_res["output"]) if email_res["ok"] else "",
