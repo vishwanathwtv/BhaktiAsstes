@@ -3609,12 +3609,12 @@ metadata/_custom_type_script = "uid://06v5sblssabw"
 self_modulate = Color(1, 1, 1, 0.99713135)
 clip_contents = true
 layout_mode = 2
-text = "SUMMARY"
+text = "SUMMARY1"
 label_settings = SubResource("LabelSettings_27h5i")
 uppercase = true
 language = "en"
 script = ExtResource("8_nqhng")
-CustomText = "SUMMARY"
+CustomText = "SUMMARY1"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="E1_SubHeaderText1" type="MarginContainer" parent="GfxAll/GfxPosition/Upperdata/HBoxContainer" unique_id=1208678717]
