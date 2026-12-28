@@ -1,0 +1,21 @@
+# Godot / C# Build Outputs & Local MCP Server
+.godot/
+.ai-game-dev/
+obj/
+bin/
+*.exe
+*.dll
+*.pdb
+
+# SVN
+.svn/
+
+# OS & Environment
+.DS_Store
+Thumbs.db
+*.log
+*.~lock.*#
+.~lock.*
+.env
+!.env.example
+

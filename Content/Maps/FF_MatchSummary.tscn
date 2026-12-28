@@ -1,0 +1,4588 @@
+[gd_scene format=3 uid="uid://donxe653vd5mf"]
+
+[ext_resource type="Texture2D" uid="uid://epacqpdoa0a8" path="res://Content/Assets/References/FF_MatchSummary.jpg" id="1_cpm02"]
+[ext_resource type="Script" uid="uid://dyp1cp1x4sdpx" path="res://addons/overlaygraphicsutility/TaggedNodes/TaggedShaderController.gd" id="2_oexy0"]
+[ext_resource type="Shader" uid="uid://b882va5mx63vb" path="res://addons/overlaygraphicsutility/Shaders/TextureAlpha.gdshader" id="3_y60v0"]
+[ext_resource type="Texture2D" uid="uid://df277f70q58g5" path="res://Content/Assets/Icon/TriangolarArray1a.png" id="4_lp2gu"]
+[ext_resource type="Texture2D" uid="uid://da76ru4pwec5c" path="res://Content/Assets/Icon/TriangolarArray2a.png" id="5_0ceyv"]
+[ext_resource type="Texture2D" uid="uid://b8u4xbtokhpsn" path="res://Content/Assets/Icon/TriangolarArray3a.png" id="6_5nret"]
+[ext_resource type="Texture2D" uid="uid://c3lbgdc3etiol" path="res://Content/Assets/Icon/FF_BatProfile.png" id="7_7a5fw"]
+[ext_resource type="Script" uid="uid://06v5sblssabw" path="res://addons/overlaygraphicsutility/TaggedNodes/TaggedText.gd" id="9_6kuri"]
+[ext_resource type="FontFile" uid="uid://btdwmcte8jjgl" path="res://Content/Assets/Fonts/Lato-Black.ttf" id="10_dv4a4"]
+[ext_resource type="FontFile" uid="uid://dqbs8g3x0i15f" path="res://Content/Assets/Fonts/Lato-Medium.ttf" id="11_wfbcu"]
+[ext_resource type="Script" uid="uid://c433o1n4g24ek" path="res://addons/overlaygraphicsutility/TaggedNodes/TaggedOmni.gd" id="12_m3idc"]
+[ext_resource type="Texture2D" uid="uid://rlksh1eyjtus" path="res://Content/Assets/BadgeBW/india_.png" id="13_3nlp3"]
+[ext_resource type="FontFile" uid="uid://0c0u1gc46fnx" path="res://Content/Assets/Fonts/Lato-Bold.ttf" id="13_oexy0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jfjud"]
+load_path = "res://.godot/imported/Max_Full_Mask.png-e28b177c7c3845713b530ff8917da970.ctex"
+
+[sub_resource type="Gradient" id="Gradient_jfjud"]
+offsets = PackedFloat32Array(0.74055666, 0.9970179)
+colors = PackedColorArray(0.07450981, 0.12156863, 0.3764706, 1, 0.12156863, 0.18039216, 0.44313726, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bfeqd"]
+gradient = SubResource("Gradient_jfjud")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfjud"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = SubResource("GradientTexture1D_bfeqd")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="Gradient" id="Gradient_1vg3u"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ptlf"]
+gradient = SubResource("Gradient_1vg3u")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ptlf"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = SubResource("GradientTexture1D_2ptlf")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bjuev"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = ExtResource("4_lp2gu")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hx2j6"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = ExtResource("5_0ceyv")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2xv5"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = ExtResource("6_5nret")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ie35x"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = ExtResource("7_7a5fw")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="FontVariation" id="FontVariation_oexy0"]
+base_font = ExtResource("11_wfbcu")
+spacing_glyph = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_7a5fw"]
+font_size = 13
+
+[sub_resource type="LabelSettings" id="LabelSettings_ej44m"]
+font = ExtResource("10_dv4a4")
+font_size = 51
+font_color = Color(1, 0.8666667, 0.59607846, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yko7v"]
+font = ExtResource("11_wfbcu")
+font_size = 27
+
+[sub_resource type="Shader" id="Shader_esa6s"]
+code = "// A universal shader to be used on a scripted tagged color rect with the functionality of color switch and texture switch.
+
+// GOURAV KADIAN
+
+
+shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
+
+group_uniforms clip_setting;
+uniform bool clip = false;
+
+// To propogate modulate
+varying vec4 modulate;
+void vertex() {
+	modulate = COLOR;
+}
+
+// ==========================================
+// BASE RGB SETTINGS
+// ==========================================
+group_uniforms texture_settings;
+// 0 = Texture, 1 = Solid Color, 2 = Gradient, 3 = Border
+// For Border mode: gradient_start = border color, gradient_end = center color
+uniform int rgb_mode = 0; 
+uniform vec4 solid_color : source_color = vec4(1.0);
+uniform vec4 gradient_start : source_color = vec4(1.0);
+uniform vec4 gradient_end : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+// Bias: 1.0 is linear. > 1.0 pushes towards start color, < 1.0 pushes towards end color
+uniform float gradient_bias : hint_range(0.1, 10.0) = 1.0;
+
+uniform float border_left : hint_range(0.0, 1.0) = 0.05;
+uniform float border_top : hint_range(0.0, 1.0) = 0.05;
+uniform float border_right : hint_range(0.0, 1.0) = 0.05;
+uniform float border_bottom : hint_range(0.0, 1.0) = 0.05;
+
+uniform sampler2D tex_rgb: source_color, filter_linear_mipmap, repeat_enable;
+uniform float tex_rgb_blur : hint_range(0.0, 5.0) = 0.0;
+uniform float tex_rgb_sharpen : hint_range(0.0, 5.0) = 0.0;
+
+uniform vec2 tex_rgb_scale = vec2(1.0);
+uniform vec2 tex_rgb_offset = vec2(0.0);
+uniform vec2 tex_rgb_speed = vec2(0.0);
+uniform float tex_rgb_rotation = 0.0;
+uniform float tex_rgb_rotation_speed = 0.0;
+uniform vec2 tex_rgb_repeat_delay = vec2(0.0);
+uniform bool tex_rgb_clip_x = false;
+uniform bool tex_rgb_clip_y = false;
+uniform bool tex_rgb_extend_x = false;
+uniform bool tex_rgb_extend_y = false;
+
+// ==========================================
+// ALPHA MASK 1
+// ==========================================
+group_uniforms alpha_1_settings;
+uniform bool use_alpha1 = true;
+// Calculates true luminance for a proper black-and-white mask
+uniform bool use_rgb_as_mask_1 = true;
+uniform int alpha1_mode = 0; 
+uniform vec4 alpha1_solid_color : source_color = vec4(1.0);
+uniform vec4 alpha1_gradient_start : source_color = vec4(1.0);
+uniform vec4 alpha1_gradient_end : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float alpha1_gradient_bias : hint_range(0.1, 10.0) = 1.0;
+uniform float alpha1_border_left : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha1_border_top : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha1_border_right : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha1_border_bottom : hint_range(0.0, 1.0) = 0.05;
+uniform sampler2D tex_alpha1: filter_linear_mipmap, repeat_enable;
+uniform float tex_alpha1_blur : hint_range(0.0, 5.0) = 0.0;
+uniform float tex_alpha1_sharpen : hint_range(0.0, 5.0) = 0.0;
+
+uniform vec2 tex_alpha1_scale = vec2(1.0);
+uniform vec2 tex_alpha1_offset = vec2(0.0);
+uniform vec2 tex_alpha1_speed = vec2(0.0);
+uniform float tex_alpha1_rotation = 0.0;
+uniform float tex_alpha1_rotation_speed = 0.0;
+uniform vec2 tex_alpha1_repeat_delay = vec2(0.0);
+uniform bool tex_alpha1_clip_x = false;
+uniform bool tex_alpha1_clip_y = false;
+uniform bool tex_alpha1_extend_x = false;
+uniform bool tex_alpha1_extend_y = false;
+
+// ==========================================
+// ALPHA MASK 2
+// ==========================================
+group_uniforms alpha_2_settings;
+uniform bool use_alpha2 = false;
+uniform bool use_rgb_as_mask_2 = true;
+uniform int alpha2_mode = 0; 
+uniform vec4 alpha2_solid_color : source_color = vec4(1.0);
+uniform vec4 alpha2_gradient_start : source_color = vec4(1.0);
+uniform vec4 alpha2_gradient_end : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float alpha2_gradient_bias : hint_range(0.1, 10.0) = 1.0;
+uniform float alpha2_border_left : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha2_border_top : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha2_border_right : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha2_border_bottom : hint_range(0.0, 1.0) = 0.05;
+uniform sampler2D tex_alpha2: filter_linear_mipmap, repeat_enable;
+uniform float tex_alpha2_blur : hint_range(0.0, 5.0) = 0.0;
+uniform float tex_alpha2_sharpen : hint_range(0.0, 5.0) = 0.0;
+
+uniform vec2 tex_alpha2_scale = vec2(1.0);
+uniform vec2 tex_alpha2_offset = vec2(0.0);
+uniform vec2 tex_alpha2_speed = vec2(0.0);
+uniform float tex_alpha2_rotation = 0.0;
+uniform float tex_alpha2_rotation_speed = 0.0;
+uniform vec2 tex_alpha2_repeat_delay = vec2(0.0);
+uniform bool tex_alpha2_clip_x = false;
+uniform bool tex_alpha2_clip_y = false;
+uniform bool tex_alpha2_extend_x = false;
+uniform bool tex_alpha2_extend_y = false;
+
+// ==========================================
+// ALPHA MASK 3
+// ==========================================
+group_uniforms alpha_3_settings;
+uniform bool use_alpha3 = false;
+uniform bool use_rgb_as_mask_3 = true;
+uniform int alpha3_mode = 0; 
+uniform vec4 alpha3_solid_color : source_color = vec4(1.0);
+uniform vec4 alpha3_gradient_start : source_color = vec4(1.0);
+uniform vec4 alpha3_gradient_end : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float alpha3_gradient_bias : hint_range(0.1, 10.0) = 1.0;
+uniform float alpha3_border_left : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha3_border_top : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha3_border_right : hint_range(0.0, 1.0) = 0.05;
+uniform float alpha3_border_bottom : hint_range(0.0, 1.0) = 0.05;
+uniform sampler2D tex_alpha3: filter_linear_mipmap, repeat_enable;
+uniform float tex_alpha3_blur : hint_range(0.0, 5.0) = 0.0;
+uniform float tex_alpha3_sharpen : hint_range(0.0, 5.0) = 0.0;
+
+uniform vec2 tex_alpha3_scale = vec2(1.0);
+uniform vec2 tex_alpha3_offset = vec2(0.0);
+uniform vec2 tex_alpha3_speed = vec2(0.0);
+uniform float tex_alpha3_rotation = 0.0;
+uniform float tex_alpha3_rotation_speed = 0.0;
+uniform vec2 tex_alpha3_repeat_delay = vec2(0.0);
+uniform bool tex_alpha3_clip_x = false;
+uniform bool tex_alpha3_clip_y = false;
+uniform bool tex_alpha3_extend_x = false;
+uniform bool tex_alpha3_extend_y = false;
+
+
+// =====================================================
+// SHADOW SETTINGS
+// =====================================================
+group_uniforms Shadow;
+uniform bool feature_drop_shadow = false;
+
+// 0 = Directional, 1 = All-sides, 2 = Raw offset (Image mode only)
+uniform int shadow_mode = 0;
+uniform float shadow_angle    = 135.0;
+// Distance in texture pixels (Image mode) or alpha-edge units 0..1 (Text mode)
+uniform float shadow_distance = 6.0;
+uniform vec2 shadow_offset_px = vec2(4.0, 4.0);
+
+uniform vec4  shadow_color    : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float shadow_strength = 0.8;
+
+uniform float shadow_blur : hint_range(0.0, 50.0) = 0.0;
+uniform int shadow_samples : hint_range(1, 15) = 2;
+
+uniform bool shadow_inner = false;
+uniform bool shadow_only  = false;
+
+// ==========================================
+// HELPERS
+// ==========================================
+vec2 transform_uv(vec2 uv, vec2 scale, vec2 offset, vec2 speed, float rot, float rot_speed, vec2 repeat_delay, float time, out bool clipped, bool clip_x, bool clip_y, bool extend_x, bool extend_y) {
+	vec2 current_offset = offset + (speed * time);
+	float current_rot = (rot * (PI/180.0)) + ((rot_speed * (PI/180.0)) * time);
+	
+	vec2 centered_uv = uv - 0.5;
+	
+	float s = sin(current_rot);
+	float c = cos(current_rot);
+	mat2 rot_mat = mat2(vec2(c, -s), vec2(s, c));
+	centered_uv = rot_mat * centered_uv;
+	
+	centered_uv /= scale;
+	
+	vec2 final_uv = centered_uv + 0.5 - current_offset;
+	
+	clipped = false;
+	
+	if (extend_x) final_uv.x = clamp(final_uv.x, 0.0, 1.0);
+	if (extend_y) final_uv.y = clamp(final_uv.y, 0.0, 1.0);
+	
+	if (repeat_delay.x > 0.0) {
+		final_uv.x = mod(final_uv.x, 1.0 + repeat_delay.x);
+		if (final_uv.x > 1.0) clipped = true;
+	}
+	if (repeat_delay.y > 0.0) {
+		final_uv.y = mod(final_uv.y, 1.0 + repeat_delay.y);
+		if (final_uv.y > 1.0) clipped = true;
+	}
+	
+	if (clip_x && (final_uv.x < 0.0 || final_uv.x > 1.0)) clipped = true;
+	if (clip_y && (final_uv.y < 0.0 || final_uv.y > 1.0)) clipped = true;
+	
+	return final_uv;
+}
+
+vec4 sample_texture_fx(sampler2D tex, vec2 uv, float blur, float sharpen) {
+	if (blur > 0.0) {
+		// 25-tap software box blur
+		vec2 texel = 1.0 / vec2(textureSize(tex, 0));
+		vec4 col = vec4(0.0);
+		for (int x = -2; x <= 2; x++) {
+			for (int y = -2; y <= 2; y++) {
+				col += texture(tex, uv + vec2(float(x), float(y)) * texel * blur);
+			}
+		}
+		return col / 25.0;
+		
+	} else if (sharpen > 0.0) {
+		// 5-tap Laplacian sharpen filter
+		vec2 px = 1.0 / vec2(textureSize(tex, 0));
+		vec4 col = texture(tex, uv);
+		vec4 u = texture(tex, uv + vec2(0.0, -px.y));
+		vec4 d = texture(tex, uv + vec2(0.0, px.y));
+		vec4 l = texture(tex, uv + vec2(-px.x, 0.0));
+		vec4 r = texture(tex, uv + vec2(px.x, 0.0));
+		
+		return clamp(col * (1.0 + 4.0 * sharpen) - (u + d + l + r) * sharpen, 0.0, 1.0);
+	}
+	// Fallback to standard sample
+	return texture(tex, uv);
+}
+
+// ==========================================
+// CORE EVALUATION
+// ==========================================
+void get_final_color_and_alpha(vec2 uv, float time, out vec4 out_rgb, out float out_alpha) {
+	// --- RGB BASE ---
+	bool clipped_rgb = false;
+	vec2 uv_rgb = transform_uv(uv, tex_rgb_scale, tex_rgb_offset, tex_rgb_speed, tex_rgb_rotation, tex_rgb_rotation_speed, tex_rgb_repeat_delay, time, clipped_rgb, tex_rgb_clip_x, tex_rgb_clip_y, tex_rgb_extend_x, tex_rgb_extend_y);
+	
+	vec4 c_rgb = vec4(0.0);
+	if (!clipped_rgb) {
+		if (rgb_mode == 0) {
+			c_rgb = sample_texture_fx(tex_rgb, uv_rgb, tex_rgb_blur, tex_rgb_sharpen);
+		} else if (rgb_mode == 1) {
+			c_rgb = solid_color;
+		} else if (rgb_mode == 2) {
+			float t = clamp(uv_rgb.x, 0.0, 1.0);
+			t = pow(t, gradient_bias); 
+			c_rgb = mix(gradient_start, gradient_end, t);
+		} else if (rgb_mode == 3) {
+			if (uv_rgb.x < border_left || uv_rgb.x > 1.0 - border_right || uv_rgb.y < border_top || uv_rgb.y > 1.0 - border_bottom) {
+				c_rgb = gradient_start;
+			} else {
+				c_rgb = gradient_end;
+			}
+		}
+	}
+	
+	float final_alpha = 1.0;
+	
+	// --- ALPHA 1 ---
+	if (use_alpha1) {
+		bool clipped_alpha1 = false;
+		vec2 uv_alpha1 = transform_uv(uv, tex_alpha1_scale, tex_alpha1_offset, tex_alpha1_speed, tex_alpha1_rotation, tex_alpha1_rotation_speed, tex_alpha1_repeat_delay, time, clipped_alpha1, tex_alpha1_clip_x, tex_alpha1_clip_y, tex_alpha1_extend_x, tex_alpha1_extend_y);
+		
+		if (clipped_alpha1) {
+			final_alpha *= 0.0;
+		} else {
+			vec4 c_a1 = vec4(0.0);
+			if (alpha1_mode == 0) {
+				c_a1 = sample_texture_fx(tex_alpha1, uv_alpha1, tex_alpha1_blur, tex_alpha1_sharpen);
+			} else if (alpha1_mode == 1) {
+				c_a1 = alpha1_solid_color;
+			} else if (alpha1_mode == 2) {
+				float t = clamp(uv_alpha1.x, 0.0, 1.0);
+				t = pow(t, alpha1_gradient_bias);
+				c_a1 = mix(alpha1_gradient_start, alpha1_gradient_end, t);
+			} else if (alpha1_mode == 3) {
+				if (uv_alpha1.x < alpha1_border_left || uv_alpha1.x > 1.0 - alpha1_border_right || uv_alpha1.y < alpha1_border_top || uv_alpha1.y > 1.0 - alpha1_border_bottom) {
+					c_a1 = alpha1_gradient_start;
+				} else {
+					c_a1 = alpha1_gradient_end;
+				}
+			}
+			float a1 = use_rgb_as_mask_1 ? dot(c_a1.rgb, vec3(0.299, 0.587, 0.114)) : c_a1.a;
+			final_alpha *= a1;
+		}
+	}
+	
+	// --- ALPHA 2 ---
+	if (use_alpha2) {
+		bool clipped_alpha2 = false;
+		vec2 uv_alpha2 = transform_uv(uv, tex_alpha2_scale, tex_alpha2_offset, tex_alpha2_speed, tex_alpha2_rotation, tex_alpha2_rotation_speed, tex_alpha2_repeat_delay, time, clipped_alpha2, tex_alpha2_clip_x, tex_alpha2_clip_y, tex_alpha2_extend_x, tex_alpha2_extend_y);
+		
+		if (clipped_alpha2) {
+			final_alpha *= 0.0;
+		} else {
+			vec4 c_a2 = vec4(0.0);
+			if (alpha2_mode == 0) {
+				c_a2 = sample_texture_fx(tex_alpha2, uv_alpha2, tex_alpha2_blur, tex_alpha2_sharpen);
+			} else if (alpha2_mode == 1) {
+				c_a2 = alpha2_solid_color;
+			} else if (alpha2_mode == 2) {
+				float t = clamp(uv_alpha2.x, 0.0, 1.0);
+				t = pow(t, alpha2_gradient_bias);
+				c_a2 = mix(alpha2_gradient_start, alpha2_gradient_end, t);
+			} else if (alpha2_mode == 3) {
+				if (uv_alpha2.x < alpha2_border_left || uv_alpha2.x > 1.0 - alpha2_border_right || uv_alpha2.y < alpha2_border_top || uv_alpha2.y > 1.0 - alpha2_border_bottom) {
+					c_a2 = alpha2_gradient_start;
+				} else {
+					c_a2 = alpha2_gradient_end;
+				}
+			}
+			float a2 = use_rgb_as_mask_2 ? dot(c_a2.rgb, vec3(0.299, 0.587, 0.114)) : c_a2.a;
+			final_alpha *= a2;
+		}
+	}
+	
+	// --- ALPHA 3 ---
+	if (use_alpha3) {
+		bool clipped_alpha3 = false;
+		vec2 uv_alpha3 = transform_uv(uv, tex_alpha3_scale, tex_alpha3_offset, tex_alpha3_speed, tex_alpha3_rotation, tex_alpha3_rotation_speed, tex_alpha3_repeat_delay, time, clipped_alpha3, tex_alpha3_clip_x, tex_alpha3_clip_y, tex_alpha3_extend_x, tex_alpha3_extend_y);
+		
+		if (clipped_alpha3) {
+			final_alpha *= 0.0;
+		} else {
+			vec4 c_a3 = vec4(0.0);
+			if (alpha3_mode == 0) {
+				c_a3 = sample_texture_fx(tex_alpha3, uv_alpha3, tex_alpha3_blur, tex_alpha3_sharpen);
+			} else if (alpha3_mode == 1) {
+				c_a3 = alpha3_solid_color;
+			} else if (alpha3_mode == 2) {
+				float t = clamp(uv_alpha3.x, 0.0, 1.0);
+				t = pow(t, alpha3_gradient_bias);
+				c_a3 = mix(alpha3_gradient_start, alpha3_gradient_end, t);
+			} else if (alpha3_mode == 3) {
+				if (uv_alpha3.x < alpha3_border_left || uv_alpha3.x > 1.0 - alpha3_border_right || uv_alpha3.y < alpha3_border_top || uv_alpha3.y > 1.0 - alpha3_border_bottom) {
+					c_a3 = alpha3_gradient_start;
+				} else {
+					c_a3 = alpha3_gradient_end;
+				}
+			}
+			float a3 = use_rgb_as_mask_3 ? dot(c_a3.rgb, vec3(0.299, 0.587, 0.114)) : c_a3.a;
+			final_alpha *= a3;
+		}
+	}
+	
+	out_rgb = c_rgb;
+	out_alpha = c_rgb.a * final_alpha;
+}
+
+float get_final_alpha(vec2 uv, float time) {
+	vec4 unused_rgb;
+	float a;
+	get_final_color_and_alpha(uv, time, unused_rgb, a);
+	return a;
+}
+
+// =====================================================
+// SHADOW HELPERS
+// =====================================================
+vec2 get_shadow_offset(vec2 texel) {
+	if (shadow_mode == 2) return shadow_offset_px * texel;
+	if (shadow_mode == 1) return vec2(0.0);
+	float rad = radians(shadow_angle);
+	return vec2(cos(rad), sin(rad)) * shadow_distance * texel;
+}
+
+float get_shadow_alpha(vec2 uv, vec2 texel, float time) {
+	vec2 offset = get_shadow_offset(texel);
+	vec2 base_uv = uv - offset;
+	
+	if (shadow_blur > 0.0) {
+		float a = 0.0;
+		int samples = max(1, shadow_samples);
+		float total_taps = pow(float(samples * 2 + 1), 2.0);
+		float step_size = shadow_blur / float(samples);
+		
+		for (int x = -15; x <= 15; x++) {
+			if (x < -samples) continue;
+			if (x > samples) break;
+			for (int y = -15; y <= 15; y++) {
+				if (y < -samples) continue;
+				if (y > samples) break;
+				a += get_final_alpha(base_uv + vec2(float(x), float(y)) * texel * step_size, time);
+			}
+		}
+		return a / total_taps;
+	}
+	
+	return get_final_alpha(base_uv, time);
+}
+
+vec4 composite_over(vec4 bg, vec4 fg) {
+	float out_a = fg.a + bg.a * (1.0 - fg.a);
+	vec3  out_rgb = vec3(0.0);
+	if (out_a > 0.0001) {
+		out_rgb = (fg.rgb * fg.a + bg.rgb * bg.a * (1.0 - fg.a)) / out_a;
+	}
+	return vec4(out_rgb, out_a);
+}
+
+// ==========================================
+// FRAGMENT
+// ==========================================
+void fragment() {
+	vec4 main_rgb;
+	float main_alpha;
+	get_final_color_and_alpha(UV, TIME, main_rgb, main_alpha);
+	
+	vec4 shadow_col = vec4(0.0);
+	if (feature_drop_shadow) {
+		vec2 texel = vec2(0.001); // Fixed generic scale for UI rects
+		if (rgb_mode == 0) {
+			vec2 t_size = vec2(textureSize(tex_rgb, 0));
+			if (t_size.x > 1.0 && t_size.y > 1.0) {
+				texel = 1.0 / t_size;
+			}
+		}
+		
+		float sa = get_shadow_alpha(UV, texel, TIME);
+		sa *= shadow_strength * shadow_color.a;
+		sa = clamp(sa, 0.0, 1.0);
+		
+		if (shadow_inner) sa *= main_alpha;
+		shadow_col = vec4(shadow_color.rgb, sa);
+	}
+	
+	vec4 sprite_col = shadow_only ? vec4(0.0) : vec4(main_rgb.rgb, main_alpha);
+	vec4 col = composite_over(shadow_col, sprite_col);
+	
+	COLOR = col;
+	COLOR *= modulate;
+	
+	// Clip Settings (Screen Texture blending)
+	if (clip) {
+		vec4 c = texture(screen_texture, SCREEN_UV);
+		COLOR.rgb = c.rgb;
+		COLOR.a *= c.a;
+	}
+}"
+
+[sub_resource type="Gradient" id="Gradient_esa6s"]
+colors = PackedColorArray(1, 0.59607846, 0.3019608, 1, 1, 0.59607846, 0.3019608, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yko7v"]
+gradient = SubResource("Gradient_esa6s")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_esa6s"]
+shader = SubResource("Shader_esa6s")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = SubResource("GradientTexture1D_yko7v")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_cpm02"]
+font = ExtResource("10_dv4a4")
+font_size = 42
+font_color = Color(0.99215686, 0.8627451, 0.6117647, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_oexy0"]
+font = ExtResource("10_dv4a4")
+font_size = 53
+font_color = Color(0.9764706, 0.5411765, 0.22352941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y60v0"]
+font = ExtResource("10_dv4a4")
+font_size = 53
+font_color = Color(0.9764706, 0.5411765, 0.22352941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lp2gu"]
+font = ExtResource("10_dv4a4")
+font_size = 53
+font_color = Color(0.9764706, 0.5411765, 0.22352941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ceyv"]
+font = ExtResource("11_wfbcu")
+font_size = 27
+font_color = Color(0.99215686, 0.8509804, 0.5764706, 1)
+
+[sub_resource type="Gradient" id="Gradient_iyqm1"]
+colors = PackedColorArray(0.003921569, 0.28235295, 0.7764706, 1, 0.003921569, 0.28235295, 0.7764706, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tbn56"]
+gradient = SubResource("Gradient_iyqm1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8tf3"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = SubResource("GradientTexture1D_tbn56")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_w8tf3"]
+font = ExtResource("10_dv4a4")
+font_size = 34
+
+[sub_resource type="LabelSettings" id="LabelSettings_bjuev"]
+font = ExtResource("10_dv4a4")
+font_size = 43
+
+[sub_resource type="LabelSettings" id="LabelSettings_1vg3u"]
+font = ExtResource("10_dv4a4")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_5nret"]
+font = ExtResource("13_oexy0")
+font_size = 35
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kv4x"]
+shader = ExtResource("3_y60v0")
+shader_parameter/clip = false
+shader_parameter/rgb_mode = 0
+shader_parameter/solid_color = Color(1, 1, 1, 1)
+shader_parameter/gradient_start = Color(1, 1, 1, 1)
+shader_parameter/gradient_end = Color(0, 0, 0, 1)
+shader_parameter/gradient_bias = 1.0
+shader_parameter/border_left = 0.05
+shader_parameter/border_top = 0.05
+shader_parameter/border_right = 0.05
+shader_parameter/border_bottom = 0.05
+shader_parameter/tex_rgb = ExtResource("13_3nlp3")
+shader_parameter/tex_rgb_blur = 0.0
+shader_parameter/tex_rgb_sharpen = 0.0
+shader_parameter/tex_rgb_scale = Vector2(1, 1)
+shader_parameter/tex_rgb_offset = Vector2(0, 0)
+shader_parameter/tex_rgb_speed = Vector2(0, 0)
+shader_parameter/tex_rgb_rotation = 0.0
+shader_parameter/tex_rgb_rotation_speed = 0.0
+shader_parameter/tex_rgb_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_rgb_clip_x = false
+shader_parameter/tex_rgb_clip_y = false
+shader_parameter/tex_rgb_extend_x = false
+shader_parameter/tex_rgb_extend_y = false
+shader_parameter/use_alpha1 = true
+shader_parameter/use_rgb_as_mask_1 = true
+shader_parameter/alpha1_mode = 0
+shader_parameter/alpha1_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha1_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha1_gradient_bias = 1.0
+shader_parameter/alpha1_border_left = 0.05
+shader_parameter/alpha1_border_top = 0.05
+shader_parameter/alpha1_border_right = 0.05
+shader_parameter/alpha1_border_bottom = 0.05
+shader_parameter/tex_alpha1_blur = 0.0
+shader_parameter/tex_alpha1_sharpen = 0.0
+shader_parameter/tex_alpha1_scale = Vector2(1, 1)
+shader_parameter/tex_alpha1_offset = Vector2(0, 0)
+shader_parameter/tex_alpha1_speed = Vector2(0, 0)
+shader_parameter/tex_alpha1_rotation = 0.0
+shader_parameter/tex_alpha1_rotation_speed = 0.0
+shader_parameter/tex_alpha1_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha1_clip_x = false
+shader_parameter/tex_alpha1_clip_y = false
+shader_parameter/tex_alpha1_extend_x = false
+shader_parameter/tex_alpha1_extend_y = false
+shader_parameter/use_alpha2 = false
+shader_parameter/use_rgb_as_mask_2 = true
+shader_parameter/alpha2_mode = 0
+shader_parameter/alpha2_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha2_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha2_gradient_bias = 1.0
+shader_parameter/alpha2_border_left = 0.05
+shader_parameter/alpha2_border_top = 0.05
+shader_parameter/alpha2_border_right = 0.05
+shader_parameter/alpha2_border_bottom = 0.05
+shader_parameter/tex_alpha2_blur = 0.0
+shader_parameter/tex_alpha2_sharpen = 0.0
+shader_parameter/tex_alpha2_scale = Vector2(1, 1)
+shader_parameter/tex_alpha2_offset = Vector2(0, 0)
+shader_parameter/tex_alpha2_speed = Vector2(0, 0)
+shader_parameter/tex_alpha2_rotation = 0.0
+shader_parameter/tex_alpha2_rotation_speed = 0.0
+shader_parameter/tex_alpha2_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha2_clip_x = false
+shader_parameter/tex_alpha2_clip_y = false
+shader_parameter/tex_alpha2_extend_x = false
+shader_parameter/tex_alpha2_extend_y = false
+shader_parameter/use_alpha3 = false
+shader_parameter/use_rgb_as_mask_3 = true
+shader_parameter/alpha3_mode = 0
+shader_parameter/alpha3_solid_color = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_start = Color(1, 1, 1, 1)
+shader_parameter/alpha3_gradient_end = Color(0, 0, 0, 1)
+shader_parameter/alpha3_gradient_bias = 1.0
+shader_parameter/alpha3_border_left = 0.05
+shader_parameter/alpha3_border_top = 0.05
+shader_parameter/alpha3_border_right = 0.05
+shader_parameter/alpha3_border_bottom = 0.05
+shader_parameter/tex_alpha3_blur = 0.0
+shader_parameter/tex_alpha3_sharpen = 0.0
+shader_parameter/tex_alpha3_scale = Vector2(1, 1)
+shader_parameter/tex_alpha3_offset = Vector2(0, 0)
+shader_parameter/tex_alpha3_speed = Vector2(0, 0)
+shader_parameter/tex_alpha3_rotation = 0.0
+shader_parameter/tex_alpha3_rotation_speed = 0.0
+shader_parameter/tex_alpha3_repeat_delay = Vector2(0, 0)
+shader_parameter/tex_alpha3_clip_x = false
+shader_parameter/tex_alpha3_clip_y = false
+shader_parameter/tex_alpha3_extend_x = false
+shader_parameter/tex_alpha3_extend_y = false
+shader_parameter/feature_drop_shadow = false
+shader_parameter/shadow_mode = 0
+shader_parameter/shadow_angle = 135.0
+shader_parameter/shadow_distance = 6.0
+shader_parameter/shadow_offset_px = Vector2(4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_strength = 0.8
+shader_parameter/shadow_blur = 0.0
+shader_parameter/shadow_samples = 2
+shader_parameter/shadow_inner = false
+shader_parameter/shadow_only = false
+
+[sub_resource type="ControlExposure" id="ControlExposure_t7ggq"]
+kind = 1
+tag = "E1HeaderText1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SmallTextGrp/E1_HeaderText1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_soyrq"]
+kind = 1
+tag = "E1HeaderText2@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/HeaderTextGrp/E1_HeaderText2")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_omblr"]
+kind = 1
+tag = "E1SubHeaderText1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SubHeaderTextGrp/E1_SubHeaderText1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_2ki3r"]
+kind = 1
+tag = "X2StatValue1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer5/X2_StatValue1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_da3f1"]
+kind = 1
+tag = "X2StatHead1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer4/X2_StatHead1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_4d61w"]
+kind = 1
+tag = "X2TeamScore2@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer3/X2_TeamScore")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_e65ng"]
+kind = 1
+tag = "E6Team2FullName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/E6_Team2FullName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_0iwf6"]
+kind = 1
+tag = "X2TeamScore1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer/X2_TeamScore")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_v3pgu"]
+kind = 1
+tag = "HomeTeamSeq@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer2/HomeTeamSeq")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_m2bbf"]
+kind = 1
+tag = "HomeTeamSeq01@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/HomeTeamSeq01")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_lwy68"]
+kind = 1
+tag = "HomeTeamSeq02@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/HomeTeamSeq02")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_rfje7"]
+kind = 1
+tag = "X2TeamScore3@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer/X2_TeamScore")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_12i2p"]
+kind = 1
+tag = "E6Team2FullName2@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/E6_Team2FullName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_j6ua6"]
+kind = 1
+tag = "X2FreeTextRow1@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase/X2_FreeTextRow1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_00age"]
+kind = 1
+tag = "A0TeamRefNameSetShaderImageFromLocalPath"
+node_path = NodePath("GfxAll/OutAnimation/Out_Blue/A0_TeamRefName")
+default_value = null
+method = "SetShaderImageFromLocalPath"
+arg_names = PackedStringArray("param_name", "local_path")
+arg_types = PackedInt32Array(4, 4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_7a5fw"]
+kind = 1
+tag = "AwayTeamSeq02@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/AwayTeamSeq02")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_dv4a4"]
+kind = 1
+tag = "AwayTeamSeq01@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/AwayTeamSeq01")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_8itpd"]
+kind = 1
+tag = "X2StatValue12@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer5/X2_StatValue1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_rggax"]
+kind = 1
+tag = "X2StatHead12@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer4/X2_StatHead1")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_qse0h"]
+kind = 1
+tag = "X2TeamScore4@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer3/X2_TeamScore")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_i8bdw"]
+kind = 1
+tag = "AwayTeamSeq@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer2/AwayTeamSeq")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_gbt2k"]
+kind = 1
+tag = "H7Bowler1Overs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/H7_Bowler1Overs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_xinho"]
+kind = 1
+tag = "H7Bowler2Overs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/H7_Bowler2Overs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_pbf1x"]
+kind = 1
+tag = "H7Batter2Runs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/WicketBallPlayerGrp01/H7_Batter2Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_2ksls"]
+kind = 1
+tag = "H7Batter2Balls@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/WicketBallPlayerGrp01/H7_Batter2Balls")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_m3ivc"]
+kind = 1
+tag = "A7Bowler2Overs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/A7_Bowler2Overs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_gqxlf"]
+kind = 1
+tag = "A7Bowler2Runs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/A7_Bowler2Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_t62ah"]
+kind = 1
+tag = "A7Bowler2Wickets@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/A7_Bowler2Wickets")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_73t7g"]
+kind = 1
+tag = "A7Bowler1Overs@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/A7_Bowler1Overs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_0gccx"]
+kind = 1
+tag = "A7Bowler1Runs@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/A7_Bowler1Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_a46r6"]
+kind = 1
+tag = "A7Bowler1Wickets@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/A7_Bowler1Wickets")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_mfqsn"]
+kind = 1
+tag = "A7Batter2Balls@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/WicketBallPlayerGrp01/A7_Batter2Balls")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_8kcuc"]
+kind = 1
+tag = "A7Batter2Runs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/WicketBallPlayerGrp01/A7_Batter2Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_4u4yp"]
+kind = 1
+tag = "A7Batter1Balls@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/WicketBallPlayerGrp01/A7_Batter1Balls")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_xe820"]
+kind = 1
+tag = "A7Batter1Runs@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/WicketBallPlayerGrp01/A7_Batter1Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_i01hk"]
+kind = 1
+tag = "H7Bowler2Runs@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/H7_Bowler2Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_cnj8r"]
+kind = 1
+tag = "H7Bowler2Wickets@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/H7_Bowler2Wickets")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_6btky"]
+kind = 1
+tag = "H7Bowler1Wickets@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/H7_Bowler1Wickets")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_goesn"]
+kind = 1
+tag = "H7Bowler1Runs@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer/H7_Bowler1Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_kf7rb"]
+kind = 1
+tag = "H7Batter1Balls@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/WicketBallPlayerGrp01/H7_Batter1Balls")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_lye0m"]
+kind = 1
+tag = "H7Batter1Runs@customTextSetter2"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/WicketBallPlayerGrp01/H7_Batter1Runs")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_wfbcu"]
+kind = 2
+tag = "AnimationPlayerStates"
+node_path = NodePath("AnimationPlayer")
+default_value = null
+state_in = "IN"
+state_loop = "Loop"
+state_out = "OUT"
+
+[sub_resource type="ControlExposure" id="ControlExposure_w5gly"]
+kind = 1
+tag = "AwayBowlerHighlight01@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_cc7y0"]
+kind = 1
+tag = "AwayBowlerHighlight02@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_2mnbk"]
+kind = 1
+tag = "AwayBatsmanHighlight01@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_7s2ic"]
+kind = 1
+tag = "AwayBatsmanHighlight02@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_wnx1b"]
+kind = 1
+tag = "HomeBatsmanHighlight01@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_i2q57"]
+kind = 1
+tag = "HomeBatsmanHighlight02@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_rw5mw"]
+kind = 1
+tag = "HomeBowlerHighlight01@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_aecws"]
+kind = 1
+tag = "HomeBowlerHighlight02@selectedSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02")
+default_value = null
+method = "@Selected_setter"
+arg_names = PackedStringArray("value")
+arg_types = PackedInt32Array(2)
+
+[sub_resource type="ControlExposure" id="ControlExposure_xdxwh"]
+kind = 1
+tag = "A1BatsmanName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/BatInfoDataGrp/HBoxContainer/A1_BatsmanName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_6l2wl"]
+kind = 1
+tag = "A2BatsmanName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/BatInfoDataGrp/HBoxContainer/A2_BatsmanName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_7pimg"]
+kind = 1
+tag = "A1BowlerName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/BatInfoDataGrp/A1_BowlerName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_ogg2l"]
+kind = 1
+tag = "A2BowlerName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/BatInfoDataGrp/A2_BowlerName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_sqi0r"]
+kind = 1
+tag = "H2BowlerName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/BatInfoDataGrp/H2_BowlerName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_u2qyp"]
+kind = 1
+tag = "H1BowlerName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/BatInfoDataGrp/H1_BowlerName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_5opam"]
+kind = 1
+tag = "H2BatsmanName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/BatInfoDataGrp/H2_BatsmanName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="ControlExposure" id="ControlExposure_6x1sm"]
+kind = 1
+tag = "H1BatsmanName@customTextSetter"
+node_path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/BatInfoDataGrp/H1_BatsmanName")
+default_value = null
+method = "@CustomText_setter"
+arg_names = PackedStringArray("newText")
+arg_types = PackedInt32Array(4)
+
+[sub_resource type="Animation" id="Animation_jfjud"]
+resource_name = "IN"
+length = 3.000002
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GfxAll/GfxPosition/MainBgGrp/White:scale:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Orenge:scale:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.62144583, 1.1252074),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Orenge:position:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.054779, 1.5585406),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-304.0, -930.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Blue:scale:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.9881125, 1.491874),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SmallTextGrp:modulate:a")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.6, 2.1370947),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/HeaderTextGrp:position:y")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.4666667, 2.0037615),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-104.005, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SubHeaderTextGrp:position:y")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.4666667, 2.0037615),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-143.385, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SubHeaderTextGrp:modulate:a")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4666667, 2.0037615),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01:position:y")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.8333334, 2.2704282),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [92.305, 25.74]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp:scale")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.86666673, 1.7037616),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(13.545, 13.545)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GfxAll/GfxPosition/MainBgGrp/grad:modulate:a")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.3666667, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/OrangeBase02:position:x")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(1.5, 2.0370948),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/OrangeBase02:scale:x")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(1.8666667, 2.4037611),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02:position:y")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(1.8666667, 2.3037612),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01/BaseLine02:modulate:a")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(2, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("GfxAll/GfxPosition:modulate")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/RightLine:scale:x")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(1.74, 2.3),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1e-05, 6.875]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/OrangeBase03:position:x")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(1.52, 2.0570948),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/OrangeBase03:scale:x")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(1.9, 2.4370944),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03:position:y")
+tracks/19/interp = 2
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(1.9, 2.3370945),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02/BaseLine03:modulate:a")
+tracks/20/interp = 2
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(2.04, 2.1399999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/OrangeBase04:position:x")
+tracks/21/interp = 2
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(1.56, 2.0970948),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/OrangeBase04:scale:x")
+tracks/22/interp = 2
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(1.9399999, 2.4770944),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04:position:y")
+tracks/23/interp = 2
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(1.9599999, 2.3970945),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01/BaseLine04:modulate:a")
+tracks/24/interp = 2
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(2.08, 2.1799998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/OrangeBase05:position:x")
+tracks/25/interp = 2
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(1.5999999, 2.1370947),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/OrangeBase05:scale:x")
+tracks/26/interp = 2
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(1.9799999, 2.5170944),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05:position:y")
+tracks/27/interp = 2
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(1.9799999, 2.4170945),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02/BaseLine05:modulate:a")
+tracks/28/interp = 2
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(2.1, 2.1999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06:position:y")
+tracks/29/interp = 2
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(2, 2.4370947),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [128.0, 26.09]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/OrangeBase07:position:x")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(1.64, 2.177095),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/OrangeBase07:scale:x")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(2.02, 2.5570946),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01/BaseLine07:modulate:a")
+tracks/32/interp = 2
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(2.1399999, 2.2399998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07:position:y")
+tracks/33/interp = 2
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(2.02, 2.4570947),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/OrangeBase08:position:x")
+tracks/34/interp = 2
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(1.66, 2.197095),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/OrangeBase08:scale:x")
+tracks/35/interp = 2
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(2.04, 2.5770946),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08:position:y")
+tracks/36/interp = 2
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(2.04, 2.4770947),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02/BaseLine08:modulate:a")
+tracks/37/interp = 2
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(2.1599998, 2.2599998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/OrangeBase09:position:x")
+tracks/38/interp = 2
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(1.68, 2.217095),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/OrangeBase09:scale:x")
+tracks/39/interp = 2
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(2.06, 2.5970945),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09:position:y")
+tracks/40/interp = 2
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(2.06, 2.4970946),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01/BaseLine09:modulate:a")
+tracks/41/interp = 2
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(2.18, 2.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/OrangeBase10:position:x")
+tracks/42/interp = 2
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(1.6999999, 2.2370949),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [-918.0, -304.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/OrangeBase10:scale:x")
+tracks/43/interp = 2
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(2.08, 2.6170945),
+"transitions": PackedFloat32Array(2, 0.8),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10:position:y")
+tracks/44/interp = 2
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(2.08, 2.5170946),
+"transitions": PackedFloat32Array(0.5, 0.8),
+"update": 0,
+"values": [-45.0, 24.345]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02/BaseLine10:modulate:a")
+tracks/45/interp = 2
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(2.2, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase:scale:y")
+tracks/46/interp = 2
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(2.3, 2.84),
+"transitions": PackedFloat32Array(0.2, 0.8),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase/X2_FreeTextRow1:position:y")
+tracks/47/interp = 2
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(2.38, 2.86),
+"transitions": PackedFloat32Array(0.2, 0.8),
+"update": 0,
+"values": [-48.326, 12.0737915]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath(".:modulate:a")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 0.17999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.0, 1.0]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("GfxAll/OutAnimation/Out_Orenge:scale:x")
+tracks/49/interp = 2
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.2),
+"update": 0,
+"values": [1.0]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("GfxAll/OutAnimation/Out_Orenge:position:x")
+tracks/50/interp = 2
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.2),
+"update": 0,
+"values": [350.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("GfxAll/OutAnimation/Out_Blue:position:x")
+tracks/51/interp = 2
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.2),
+"update": 0,
+"values": [343.785]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("GfxAll/OutAnimation/Out_Blue:size:x")
+tracks/52/interp = 2
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.2),
+"update": 0,
+"values": [1100.0]
+}
+
+[sub_resource type="Animation" id="Animation_ie35x"]
+resource_name = "Loop"
+length = 70.23333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 69.53333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="Animation" id="Animation_2ptlf"]
+resource_name = "OUT"
+length = 1.74
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GfxAll/OutAnimation/Out_Orenge:scale:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(0.8, 0.2),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GfxAll/OutAnimation/Out_Orenge:position:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.88),
+"transitions": PackedFloat32Array(0.8, 0.2),
+"update": 0,
+"values": [-304.0, 350.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GfxAll/OutAnimation/Out_Blue:position:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 1.1),
+"transitions": PackedFloat32Array(0.8, 0.2),
+"update": 0,
+"values": [-958.1327, 343.785]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GfxAll/GfxPosition:modulate:a")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.22, 0.4),
+"transitions": PackedFloat32Array(0.8, 0.2),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GfxAll/OutAnimation/Out_Blue:size:x")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.12, 0.56),
+"transitions": PackedFloat32Array(0.8, 0.2),
+"update": 0,
+"values": [597.534, 1100.0]
+}
+
+[sub_resource type="Animation" id="Animation_bfeqd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GfxAll/GfxPosition/MainBgGrp/White:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Orenge:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Orenge:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-304.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/HeaderTextGrp:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SubHeaderTextGrp:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(13.545001, 13.545001)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GfxAll/GfxPosition/MainBgGrp/grad:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GfxAll/OutAnimation/Out_Orenge:position:x")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-304.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GfxAll/OutAnimation/Out_Blue:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-958.1327]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GfxAll/GfxPosition:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GfxAll/GfxPosition:modulate:a")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GfxAll/OutAnimation/Out_Blue:size:x")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [935.799]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/RightLine:scale:x")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6.875]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase:scale:y")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase/X2_FreeTextRow1:position:y")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12.0737915]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath(".:modulate:a")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ej44m"]
+_data = {
+&"IN": SubResource("Animation_jfjud"),
+&"Loop": SubResource("Animation_ie35x"),
+&"OUT": SubResource("Animation_2ptlf"),
+&"RESET": SubResource("Animation_bfeqd")
+}
+
+[node name="Main" type="Node2D" unique_id=2131143457]
+modulate = Color(1, 1, 1, 0)
+metadata/_edit_horizontal_guides_ = [337.0, 394.0, 452.0, 509.0, 567.0, 624.0, 279.0, 675.0, 732.0, 789.0]
+metadata/_edit_vertical_guides_ = [662.0, 637.0, 1283.0]
+
+[node name="Reference" type="Node2D" parent="." unique_id=1386963669]
+visible = false
+
+[node name="MaxFullMask" type="Sprite2D" parent="Reference" unique_id=1980764693]
+visible = false
+position = Vector2(960, 540)
+texture = SubResource("CompressedTexture2D_jfjud")
+
+[node name="FF_BattingCard" type="Sprite2D" parent="Reference" unique_id=1749801064]
+position = Vector2(960, 540)
+texture = ExtResource("1_cpm02")
+
+[node name="GfxAll" type="Node2D" parent="." unique_id=1101485722]
+position = Vector2(961, 517)
+
+[node name="GfxPosition" type="Node2D" parent="GfxAll" unique_id=1084159115]
+
+[node name="MainBgGrp" type="Node2D" parent="GfxAll/GfxPosition" unique_id=119285547]
+
+[node name="White" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=1793031315]
+modulate = Color(1, 1, 1, 0.50980395)
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 557.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Orenge" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=132118062]
+modulate = Color(1, 0.6117647, 0.33333334, 1)
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 557.0
+pivot_offset_ratio = Vector2(1, 0)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Blue" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=575255772]
+material = SubResource("ShaderMaterial_jfjud")
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 557.0
+pivot_offset_ratio = Vector2(1, 0)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=1409389108]
+clip_children = 2
+material = SubResource("ShaderMaterial_2ptlf")
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 563.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="RingGrp" type="Node2D" parent="GfxAll/GfxPosition/MainBgGrp/Mask" unique_id=789547028]
+modulate = Color(1, 1, 1, 0.047058824)
+position = Vector2(-175.47498, 127.00006)
+scale = Vector2(13.545001, 13.545001)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp" unique_id=180614313]
+material = SubResource("ShaderMaterial_bjuev")
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="TaggedShaderController2" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp" unique_id=1752692731]
+material = SubResource("ShaderMaterial_hx2j6")
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="TaggedShaderController3" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/Mask/RingGrp" unique_id=109792754]
+material = SubResource("ShaderMaterial_f2xv5")
+offset_left = -88.55851
+offset_top = -83.13032
+offset_right = 89.44149
+offset_bottom = 94.86968
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="grad" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=156191879]
+modulate = Color(0.07450981, 0.12156863, 0.3764706, 1)
+clip_children = 2
+material = SubResource("ShaderMaterial_ie35x")
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 563.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Node2D" type="Node2D" parent="GfxAll/GfxPosition/MainBgGrp" unique_id=480064628]
+position = Vector2(-229, -353)
+
+[node name="BatMain" type="Node2D" parent="GfxAll/GfxPosition" unique_id=1227673331]
+
+[node name="BatDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain" unique_id=2020938757]
+
+[node name="BatTopTextGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp" unique_id=329386990]
+position = Vector2(0, -447)
+
+[node name="SmallTextGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp" unique_id=772846923]
+
+[node name="E1_HeaderText1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SmallTextGrp" unique_id=18344715]
+offset_left = -141.0
+offset_top = -54.0
+offset_right = 153.0
+offset_bottom = -38.0
+theme_override_fonts/font = SubResource("FontVariation_oexy0")
+text = "ENGLAND v INDIA"
+label_settings = SubResource("LabelSettings_7a5fw")
+script = ExtResource("9_6kuri")
+CustomText = "ENGLAND v INDIA"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="HeaderTextGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp" unique_id=1644861773]
+
+[node name="E1_HeaderText2" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/HeaderTextGrp" unique_id=688209057]
+offset_left = -274.84
+offset_top = -32.0
+offset_right = 204.155
+offset_bottom = 30.0
+text = "MATCH SUMMARY"
+label_settings = SubResource("LabelSettings_ej44m")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 478.995
+CustomText = "MATCH SUMMARY"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="SubHeaderTextGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp" unique_id=1398991389]
+
+[node name="E1_SubHeaderText1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp/SubHeaderTextGrp" unique_id=1144114986]
+offset_left = -277.225
+offset_top = 40.325
+offset_right = 331.775
+offset_bottom = 76.325
+scale = Vector2(0.90311986, 1)
+text = "ANDERSON-TENDULKAR TROPHY: MATCH 1788"
+label_settings = SubResource("LabelSettings_yko7v")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 550.0
+CustomText = "ANDERSON-TENDULKAR TROPHY: MATCH 1788"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="RightLine" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/BatTopTextGrp" unique_id=892982806]
+offset_left = 265.705
+offset_top = 68.595
+offset_right = 305.7051
+offset_bottom = 108.59503
+scale = Vector2(6.875, 0.06)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="SplitBatting" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp" unique_id=321794057]
+
+[node name="HomeTeamSplitGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting" unique_id=1293876748]
+
+[node name="Row01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp" unique_id=1323035645]
+position = Vector2(0, -312)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01" unique_id=2036447843]
+
+[node name="Mask01" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01" unique_id=26346009]
+clip_children = 1
+offset_left = -302.0
+offset_top = -26.0
+offset_right = 304.0
+offset_bottom = 38.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01" unique_id=2129284534 node_paths=PackedStringArray("MaamlaList")]
+position = Vector2(301, 25.74)
+script = ExtResource("12_m3idc")
+Selected = 3
+MaamlaList = {
+1: null,
+2: null,
+3: null
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="OrangeBase3" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01" unique_id=1730779807]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800295.0
+offset_top = -25.363007
+offset_right = -295.0
+offset_bottom = 38.259995
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01" unique_id=1105159861]
+offset_left = -278.0
+offset_top = -25.0
+offset_right = 39.0
+offset_bottom = 36.0
+
+[node name="E6_Team2FullName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=1612351604]
+layout_mode = 2
+text = "INDIA"
+label_settings = SubResource("LabelSettings_cpm02")
+script = ExtResource("9_6kuri")
+CustomText = "INDIA"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=1091548798]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -5
+
+[node name="X2_TeamScore" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer" unique_id=647213094]
+layout_mode = 2
+text = "208"
+label_settings = SubResource("LabelSettings_oexy0")
+script = ExtResource("9_6kuri")
+CustomText = "208"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer2" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=1095522901]
+layout_mode = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_top = -5
+
+[node name="HomeTeamSeq" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer2" unique_id=1091975110]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_y60v0")
+script = ExtResource("9_6kuri")
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer3" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=689821963]
+layout_mode = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_top = -6
+
+[node name="X2_TeamScore" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer3" unique_id=1357684864]
+layout_mode = 2
+text = "6"
+label_settings = SubResource("LabelSettings_lp2gu")
+script = ExtResource("9_6kuri")
+CustomText = "6"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer4" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=1212564649]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+
+[node name="X2_StatHead1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer4" unique_id=325316262]
+layout_mode = 2
+text = "OVERS"
+label_settings = SubResource("LabelSettings_0ceyv")
+script = ExtResource("9_6kuri")
+CustomText = "OVERS"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer5" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer" unique_id=139371794]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 14
+
+[node name="X2_StatValue1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp01/HBoxContainer/MarginContainer5" unique_id=430615730]
+layout_mode = 2
+text = "20"
+label_settings = SubResource("LabelSettings_0ceyv")
+script = ExtResource("9_6kuri")
+CustomText = "20"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp" unique_id=1026593467]
+position = Vector2(0, -231)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02" unique_id=137502944]
+
+[node name="HomeBatsmanHighlight01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01" unique_id=624329530 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine02")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01" unique_id=1246406769]
+visible = false
+
+[node name="BaseLine02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01" unique_id=1524282575]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01/BaseLine02" unique_id=254140990]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01/BaseLine02" unique_id=1217079342]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/HomeBatsmanHighlight01/BaseLine02" unique_id=1465277133]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01" unique_id=727553515]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01" unique_id=962750464]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02" unique_id=2021655389]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02" unique_id=1467701364]
+
+[node name="TextAll03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03" unique_id=1631423645]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03" unique_id=693843735]
+
+[node name="H1_BatsmanName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/BatInfoDataGrp" unique_id=549685638]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+IsSlave = true
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03" unique_id=932696187]
+position = Vector2(12, 0)
+
+[node name="H7_Batter1Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=1626272239]
+offset_left = 125.0
+offset_top = -26.0
+offset_right = 205.0
+offset_bottom = 27.0
+text = "55"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "55"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Batter1Balls" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp02/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=1664147541]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "35"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "35"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp" unique_id=333968838]
+position = Vector2(0, -168)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03" unique_id=1867885824]
+
+[node name="HomeBatsmanHighlight02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01" unique_id=973810230 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine03")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02" unique_id=1261415247]
+visible = false
+
+[node name="BaseLine03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02" unique_id=1184342387]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02/BaseLine03" unique_id=150726404]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02/BaseLine03" unique_id=780656205]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/HomeBatsmanHighlight02/BaseLine03" unique_id=888229767]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase03" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01" unique_id=337111106]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01" unique_id=125624152]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02" unique_id=1614927838]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03" unique_id=671254994]
+
+[node name="TextAll03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03" unique_id=1965466067]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03" unique_id=103387514]
+
+[node name="H2_BatsmanName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/BatInfoDataGrp" unique_id=472125844]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+IsSlave = true
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03" unique_id=1523282869]
+position = Vector2(12, 0)
+
+[node name="H7_Batter2Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=1175954479]
+offset_left = 125.0
+offset_top = -26.0
+offset_right = 205.0
+offset_bottom = 27.0
+text = "55"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "55"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Batter2Balls" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp03/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=2036794981]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "35"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "35"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row04" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp" unique_id=167098776]
+position = Vector2(0, -74)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04" unique_id=111692858]
+
+[node name="HomeBowlerHighlight01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01" unique_id=1001366517 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine04")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01" unique_id=1680133309]
+visible = false
+
+[node name="BaseLine04" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01" unique_id=1903091569]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01/BaseLine04" unique_id=723682928]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01/BaseLine04" unique_id=1019413685]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/HomeBowlerHighlight01/BaseLine04" unique_id=1178438940]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase04" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01" unique_id=1794372988]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01" unique_id=1977563501]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp04" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02" unique_id=15475334]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04" unique_id=630453284]
+
+[node name="TextAll02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02" unique_id=1241504837]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02" unique_id=800279669]
+
+[node name="H1_BowlerName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/BatInfoDataGrp" unique_id=1506324586]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02" unique_id=885751881]
+position = Vector2(6, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=627434373]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -26.5
+offset_right = 215.0
+offset_bottom = 26.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="H7_Bowler1Wickets" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=824276874]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="HomeTeamSeq01" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=1439539225]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Bowler1Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=1786543063]
+layout_mode = 2
+text = "27"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "27"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Bowler1Overs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp04/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1651526330]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "2"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row05" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp" unique_id=1462066318]
+position = Vector2(0, -12)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05" unique_id=737968078]
+
+[node name="HomeBowlerHighlight02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01" unique_id=1824220326 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine05")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02" unique_id=1507377373]
+visible = false
+
+[node name="BaseLine05" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02" unique_id=1422632576]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02/BaseLine05" unique_id=1404349495]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02/BaseLine05" unique_id=868559504]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/HomeBowlerHighlight02/BaseLine05" unique_id=171087835]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase05" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01" unique_id=339074304]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01" unique_id=972566976]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp05" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02" unique_id=261655599]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05" unique_id=577126797]
+
+[node name="TextAll02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02" unique_id=2030970516]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02" unique_id=1997210913]
+
+[node name="H2_BowlerName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/BatInfoDataGrp" unique_id=2135436727]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02" unique_id=2039151622]
+position = Vector2(6, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1438015782]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -26.5
+offset_right = 215.0
+offset_bottom = 26.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="H7_Bowler2Wickets" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=312272206]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="HomeTeamSeq02" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=1031573081]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Bowler2Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=401447477]
+layout_mode = 2
+text = "27"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "27"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="H7_Bowler2Overs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/HomeTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp05/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1561551533]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "2"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="AwayTeamSplitGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting" unique_id=1941025877]
+position = Vector2(0, 417)
+
+[node name="Row01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp" unique_id=1338834843]
+position = Vector2(0, -312)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01" unique_id=41277144]
+
+[node name="Mask01" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01" unique_id=854645361]
+clip_children = 1
+offset_left = -304.0
+offset_top = -26.0
+offset_right = 304.0
+offset_bottom = 38.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp06" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01" unique_id=1006638411 node_paths=PackedStringArray("MaamlaList")]
+position = Vector2(301, 26.09)
+script = ExtResource("12_m3idc")
+Selected = 3
+MaamlaList = {
+1: null,
+2: null,
+3: null
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="OrangeBase3" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06" unique_id=1597561341]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800295.0
+offset_top = -25.362976
+offset_right = -295.0
+offset_bottom = 38.65503
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06" unique_id=227318858]
+offset_left = -278.0
+offset_top = -25.0
+offset_right = 39.0
+offset_bottom = 36.0
+
+[node name="E6_Team2FullName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=150792239]
+layout_mode = 2
+text = "AUSTRALIA"
+label_settings = SubResource("LabelSettings_cpm02")
+script = ExtResource("9_6kuri")
+CustomText = "AUSTRALIA"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=1998277597]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -5
+
+[node name="X2_TeamScore" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer" unique_id=1446546882]
+layout_mode = 2
+text = "208"
+label_settings = SubResource("LabelSettings_oexy0")
+script = ExtResource("9_6kuri")
+CustomText = "208"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer2" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=1227136409]
+layout_mode = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_top = -5
+
+[node name="AwayTeamSeq" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer2" unique_id=940739736]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_y60v0")
+script = ExtResource("9_6kuri")
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer3" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=563938670]
+layout_mode = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_top = -6
+
+[node name="X2_TeamScore" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer3" unique_id=1486730340]
+layout_mode = 2
+text = "6"
+label_settings = SubResource("LabelSettings_lp2gu")
+script = ExtResource("9_6kuri")
+CustomText = "6"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer4" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=141928651]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+
+[node name="X2_StatHead1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer4" unique_id=318917009]
+layout_mode = 2
+text = "OVERS"
+label_settings = SubResource("LabelSettings_0ceyv")
+script = ExtResource("9_6kuri")
+CustomText = "OVERS"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="MarginContainer5" type="MarginContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer" unique_id=628173758]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 14
+
+[node name="X2_StatValue1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row01/BatGrp01/Mask01/AllDataGrp06/HBoxContainer/MarginContainer5" unique_id=1810029660]
+layout_mode = 2
+text = "20"
+label_settings = SubResource("LabelSettings_0ceyv")
+script = ExtResource("9_6kuri")
+CustomText = "20"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp" unique_id=989533687]
+position = Vector2(0, -231)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02" unique_id=1524695025]
+
+[node name="AwayBatsmanHighlight01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01" unique_id=1143247315 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine07")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01" unique_id=2116677298]
+visible = false
+
+[node name="BaseLine07" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01" unique_id=1290391905]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01/BaseLine07" unique_id=684665573]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01/BaseLine07" unique_id=885166569]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/AwayBatsmanHighlight01/BaseLine07" unique_id=348028118]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase07" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01" unique_id=1768190204]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01" unique_id=899749533]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp07" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02" unique_id=808536169]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07" unique_id=28473748]
+
+[node name="TextAll03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03" unique_id=1662973415]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03" unique_id=947197725]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/BatInfoDataGrp" unique_id=2042658359]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/separation = 148
+
+[node name="A1_BatsmanName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/BatInfoDataGrp/HBoxContainer" unique_id=1814998221]
+layout_mode = 2
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03" unique_id=101613803]
+position = Vector2(12, 0)
+
+[node name="A7_Batter1Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=1697147399]
+offset_left = 125.0
+offset_top = -26.0
+offset_right = 205.0
+offset_bottom = 27.0
+text = "55"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "55"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Batter1Balls" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row02/BatGrp01/Mask02/AllDataGrp07/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=1648703326]
+offset_left = 235.0
+offset_top = -12.0
+offset_right = 285.0
+offset_bottom = 25.0
+text = "35"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "35"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp" unique_id=1654923094]
+position = Vector2(0, -168)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03" unique_id=471468124]
+
+[node name="AwayBatsmanHighlight02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01" unique_id=613366676 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine08")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02" unique_id=1091418880]
+visible = false
+
+[node name="BaseLine08" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02" unique_id=1628965714]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02/BaseLine08" unique_id=1047808635]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02/BaseLine08" unique_id=1330020631]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/AwayBatsmanHighlight02/BaseLine08" unique_id=1533828517]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase08" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01" unique_id=1846865252]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01" unique_id=1543776452]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp08" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02" unique_id=1148080262]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08" unique_id=1931262450]
+
+[node name="TextAll03" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03" unique_id=2029489659]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03" unique_id=105715466]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/BatInfoDataGrp" unique_id=1179261626]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/separation = 148
+
+[node name="A2_BatsmanName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/BatInfoDataGrp/HBoxContainer" unique_id=794238979]
+layout_mode = 2
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03" unique_id=116295731]
+position = Vector2(12, 0)
+
+[node name="A7_Batter2Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=370367098]
+offset_left = 125.0
+offset_top = -26.0
+offset_right = 205.0
+offset_bottom = 27.0
+text = "55"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "55"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Batter2Balls" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row03/BatGrp01/Mask02/AllDataGrp08/DataGrp03/TextAll03/WicketBallPlayerGrp01" unique_id=530704683]
+offset_left = 235.0
+offset_top = -12.0
+offset_right = 285.0
+offset_bottom = 25.0
+text = "35"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "35"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row04" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp" unique_id=1369800176]
+position = Vector2(0, -74)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04" unique_id=1894741056]
+
+[node name="AwayBowlerHighlight01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01" unique_id=927702297 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+SelectionAsCount = true
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine09")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01" unique_id=142760433]
+
+[node name="BaseLine09" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01" unique_id=1278174534]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01/BaseLine09" unique_id=1908311222]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01/BaseLine09" unique_id=540947263]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/AwayBowlerHighlight01/BaseLine09" unique_id=1899880627]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase09" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01" unique_id=1497456881]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01" unique_id=636786920]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp09" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02" unique_id=464371669]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09" unique_id=844623443]
+
+[node name="TextAll02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02" unique_id=196533134]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02" unique_id=416937835]
+
+[node name="A1_BowlerName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/BatInfoDataGrp" unique_id=2048866214]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02" unique_id=866550016]
+position = Vector2(6, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=2070023833]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -26.5
+offset_right = 215.0
+offset_bottom = 26.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="A7_Bowler1Wickets" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=963063699]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="AwayTeamSeq01" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=370166646]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Bowler1Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=466814549]
+layout_mode = 2
+text = "27"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "27"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Bowler1Overs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row04/BatGrp01/Mask02/AllDataGrp09/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1417507814]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "2"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="Row05" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp" unique_id=640134721]
+position = Vector2(0, -12)
+
+[node name="BatGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05" unique_id=1702265891]
+
+[node name="AwayBowlerHighlight02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01" unique_id=2143570643 node_paths=PackedStringArray("MaamlaList")]
+script = ExtResource("12_m3idc")
+Selected = 2
+SelectionAsCount = true
+MaamlaList = {
+1: NodePath("Base02"),
+2: NodePath("BaseLine10")
+}
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="Base02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02" unique_id=1853770822]
+
+[node name="BaseLine10" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02" unique_id=2047744962]
+position = Vector2(0, -0.01802063)
+
+[node name="TaggedShaderController" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02/BaseLine10" unique_id=1656683375]
+material = SubResource("ShaderMaterial_w8tf3")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02/BaseLine10" unique_id=503997137]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -899695.0
+offset_top = -25.0
+offset_right = 305.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase2" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/AwayBowlerHighlight02/BaseLine10" unique_id=831544220]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -800296.0
+offset_top = -25.0
+offset_right = -296.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="OrangeBase10" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01" unique_id=1801412632]
+material = SubResource("ShaderMaterial_esa6s")
+offset_left = -304.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+scale = Vector2(1e-05, 1)
+pivot_offset_ratio = Vector2(1, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Mask02" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01" unique_id=1463015884]
+clip_children = 1
+offset_left = -302.0
+offset_top = -25.0
+offset_right = 304.0
+offset_bottom = 26.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="AllDataGrp10" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02" unique_id=2013609475]
+position = Vector2(296, 24.345)
+script = ExtResource("12_m3idc")
+metadata/_custom_type_script = "uid://c433o1n4g24ek"
+
+[node name="DataGrp02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10" unique_id=1148073297]
+
+[node name="TextAll02" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02" unique_id=1866402892]
+
+[node name="BatInfoDataGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02" unique_id=39772215]
+
+[node name="A2_BowlerName" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/BatInfoDataGrp" unique_id=1631005649]
+offset_left = -277.0
+offset_top = -20.0
+offset_right = 73.0
+offset_bottom = 22.0
+text = "RAHUL"
+label_settings = SubResource("LabelSettings_w8tf3")
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+CustomText = "RAHUL"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="WicketBallPlayerGrp01" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02" unique_id=1084726212]
+position = Vector2(6, 2)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1760320637]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -26.5
+offset_right = 215.0
+offset_bottom = 26.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="A7_Bowler2Wickets" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=1081382857]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="AwayTeamSeq02" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=1416789010]
+layout_mode = 2
+text = "-"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "-"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Bowler2Runs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01/HBoxContainer" unique_id=298563995]
+layout_mode = 2
+text = "27"
+label_settings = SubResource("LabelSettings_bjuev")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 80.0
+CustomText = "27"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="A7_Bowler2Overs" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/SplitBatting/AwayTeamSplitGrp/Row05/BatGrp01/Mask02/AllDataGrp10/DataGrp02/TextAll02/WicketBallPlayerGrp01" unique_id=1983264253]
+offset_left = 235.0
+offset_top = -14.0
+offset_right = 285.0
+offset_bottom = 23.0
+text = "2"
+label_settings = SubResource("LabelSettings_1vg3u")
+horizontal_alignment = 2
+script = ExtResource("9_6kuri")
+UseMaxWidth = true
+MaxWidth = 50.0
+CustomText = "2"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="LowerRowGrp" type="Node2D" parent="GfxAll/GfxPosition/BatMain/BatDataGrp" unique_id=385226464]
+position = Vector2(0, 492)
+
+[node name="LowerRowBase" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp" unique_id=2015597476]
+modulate = Color(1, 0.6117647, 0.33333334, 1)
+clip_children = 2
+offset_left = -304.0
+offset_top = -32.0
+offset_right = 304.0
+offset_bottom = 35.0
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="X2_FreeTextRow1" type="Label" parent="GfxAll/GfxPosition/BatMain/BatDataGrp/LowerRowGrp/LowerRowBase" unique_id=62868849]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 12.0737915
+offset_right = 411.0
+offset_bottom = 55.07379
+text = "INDIA WON"
+label_settings = SubResource("LabelSettings_5nret")
+script = ExtResource("9_6kuri")
+CustomText = "INDIA WON"
+metadata/_custom_type_script = "uid://06v5sblssabw"
+
+[node name="OutAnimation" type="Node2D" parent="GfxAll" unique_id=993782340]
+
+[node name="Out_Blue" type="ColorRect" parent="GfxAll/OutAnimation" unique_id=853849643]
+self_modulate = Color(0.07450981, 0.12156863, 0.3764706, 1)
+clip_children = 2
+offset_left = -958.1327
+offset_top = -517.0
+offset_right = -22.33368
+offset_bottom = 567.0
+scale = Vector2(1.0951988, 1)
+pivot_offset_ratio = Vector2(-0.015, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="A0_TeamRefName" type="ColorRect" parent="GfxAll/OutAnimation/Out_Blue" unique_id=948507267]
+material = SubResource("ShaderMaterial_6kv4x")
+clip_contents = true
+layout_mode = 0
+offset_left = 424.387
+offset_top = 353.0
+offset_right = 774.3878
+offset_bottom = 703.0
+scale = Vector2(2.05, 2.05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="Out_Orenge" type="ColorRect" parent="GfxAll/OutAnimation" unique_id=337310752]
+modulate = Color(1, 0.6117647, 0.33333334, 1)
+offset_left = -304.0
+offset_top = -517.0
+offset_right = 304.0
+offset_bottom = 557.0
+pivot_offset_ratio = Vector2(-0.015, 0.5)
+script = ExtResource("2_oexy0")
+metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
+
+[node name="ControlObject" type="ControlObject" parent="." unique_id=1741643935]
+exposures = Array[ControlExposure]([SubResource("ControlExposure_t7ggq"), SubResource("ControlExposure_soyrq"), SubResource("ControlExposure_omblr"), SubResource("ControlExposure_2ki3r"), SubResource("ControlExposure_da3f1"), SubResource("ControlExposure_4d61w"), SubResource("ControlExposure_e65ng"), SubResource("ControlExposure_0iwf6"), SubResource("ControlExposure_v3pgu"), SubResource("ControlExposure_m2bbf"), SubResource("ControlExposure_lwy68"), SubResource("ControlExposure_rfje7"), SubResource("ControlExposure_12i2p"), SubResource("ControlExposure_j6ua6"), SubResource("ControlExposure_00age"), SubResource("ControlExposure_7a5fw"), SubResource("ControlExposure_dv4a4"), SubResource("ControlExposure_8itpd"), SubResource("ControlExposure_rggax"), SubResource("ControlExposure_qse0h"), SubResource("ControlExposure_i8bdw"), SubResource("ControlExposure_gbt2k"), SubResource("ControlExposure_xinho"), SubResource("ControlExposure_pbf1x"), SubResource("ControlExposure_2ksls"), SubResource("ControlExposure_m3ivc"), SubResource("ControlExposure_gqxlf"), SubResource("ControlExposure_t62ah"), SubResource("ControlExposure_73t7g"), SubResource("ControlExposure_0gccx"), SubResource("ControlExposure_a46r6"), SubResource("ControlExposure_mfqsn"), SubResource("ControlExposure_8kcuc"), SubResource("ControlExposure_4u4yp"), SubResource("ControlExposure_xe820"), SubResource("ControlExposure_i01hk"), SubResource("ControlExposure_cnj8r"), SubResource("ControlExposure_6btky"), SubResource("ControlExposure_goesn"), SubResource("ControlExposure_kf7rb"), SubResource("ControlExposure_lye0m"), SubResource("ControlExposure_wfbcu"), SubResource("ControlExposure_w5gly"), SubResource("ControlExposure_cc7y0"), SubResource("ControlExposure_2mnbk"), SubResource("ControlExposure_7s2ic"), SubResource("ControlExposure_wnx1b"), SubResource("ControlExposure_i2q57"), SubResource("ControlExposure_rw5mw"), SubResource("ControlExposure_aecws"), SubResource("ControlExposure_xdxwh"), SubResource("ControlExposure_6l2wl"), SubResource("ControlExposure_7pimg"), SubResource("ControlExposure_ogg2l"), SubResource("ControlExposure_sqi0r"), SubResource("ControlExposure_u2qyp"), SubResource("ControlExposure_5opam"), SubResource("ControlExposure_6x1sm")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=336287515]
+libraries/ = SubResource("AnimationLibrary_ej44m")

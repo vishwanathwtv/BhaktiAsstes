@@ -1,0 +1,63 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="26IN_BCCI"
+run/main_scene="uid://ke6601j12gxf"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 0)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventManager="*uid://csuai6v72nl4b"
+HTTPWorker="*uid://cginh6ulrjrla"
+WebSocketWorker="*uid://c7pb72ln6sgy7"
+GTypes="*uid://bhj4c6ancdafg"
+TimerManager="*uid://cdmbawcogdm4v"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/transparent=true
+window/subwindows/embed_subwindows=false
+window/stretch/mode="viewport"
+window/per_pixel_transparency/allowed=true
+
+[dotnet]
+
+project/assembly_name="26IN_BCCI"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/overlaygraphicsutility/plugin.cfg", "res://addons/team_sync/plugin.cfg")
+
+[fabriq]
+
+control_server/tcp/enabled=true
+control_server/spawn/templates=PackedStringArray("FF_GameIntro")
+
+[gui]
+
+common/snap_controls_to_pixels=false
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+viewport/transparent_background=true
