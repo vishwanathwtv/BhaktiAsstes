@@ -80,17 +80,75 @@ static func has_git_repo() -> bool:
 	return DirAccess.dir_exists_absolute(get_repo_root() + "/.git")
 
 
-static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String) -> Dictionary:
+static func _extract_host(url: String) -> String:
+	var s := url.strip_edges()
+	var scheme := s.find("://")
+	if scheme != -1:
+		s = s.substr(scheme + 3)
+	var at := s.find("@")
+	if at != -1:
+		s = s.substr(at + 1)
+	var slash := s.find("/")
+	if slash != -1:
+		s = s.substr(0, slash)
+	return s
+
+
+static func _make_fallback_email(uname: String) -> String:
+	var slug := ""
+	for i in range(uname.length()):
+		var c := uname[i].to_lower()
+		if (c >= "a" and c <= "z") or (c >= "0" and c <= "9"):
+			slug += c
+	if slug.is_empty():
+		slug = "teammate"
+	return slug + "@team.local"
+
+
+static func save_git_token(url: String, token: String) -> bool:
+	var clean_tok := token.strip_edges()
+	if clean_tok.is_empty():
+		return false
+	var host := _extract_host(url)
+	if host.is_empty():
+		host = "github.com"
+	if not OS.has_method(&"execute_with_pipe"):
+		return false
+	var pipe_info: Dictionary = OS.execute_with_pipe("git", PackedStringArray(["credential", "approve"]), false)
+	var stdio: FileAccess = pipe_info.get("stdio", null)
+	var pid := int(pipe_info.get("pid", -1))
+	if stdio == null or pid <= 0:
+		return false
+	var payload := "protocol=https\nhost=%s\nusername=x-access-token\npassword=%s\n\n" % [host, clean_tok]
+	stdio.store_string(payload)
+	stdio.close()
+	var tries := 0
+	while OS.is_process_running(pid) and tries < 50:
+		OS.delay_msec(50)
+		tries += 1
+	var exit_code := OS.get_process_exit_code(pid)
+	if exit_code == 0:
+		run_git(PackedStringArray(["config", "--local", "credential.https://%s.username" % host, "x-access-token"]), true)
+		return true
+	return false
+
+
+static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String, token: String = "") -> Dictionary:
 	var logs := PackedStringArray()
 	var ok := true
 	if not is_git_installed():
-		return {"ok": false, "log": "Git is not installed on this PC. Install Git for Windows (git-scm.com) and restart Godot."}
+		return {
+			"ok": false,
+			"status": "no_git",
+			"message": "Git is NOT installed on this PC. Install Git for Windows (git-scm.com) and restart Godot.",
+			"log": "Git is not installed on this PC.",
+		}
 
 	if not has_git_repo():
 		var init_res := run_git(PackedStringArray(["init"]), true)
 		logs.append("[Initialize Git]\n%s" % (String(init_res["output"]) if not String(init_res["output"]).is_empty() else "OK"))
 		if not init_res["ok"]:
-			return {"ok": false, "log": "\n".join(logs)}
+			return {"ok": false, "status": "error", "message": "Could not initialize Git.", "log": "\n".join(logs)}
 		if not default_branch.is_empty():
 			run_git(PackedStringArray(["symbolic-ref", "HEAD", "refs/heads/" + default_branch]), true)
 
@@ -109,19 +167,39 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 		if not name_res["ok"]:
 			ok = false
 
-	if not uemail.is_empty():
-		var email_res := run_git(PackedStringArray(["config", "user.email", uemail]), true)
+	var effective_email := uemail.strip_edges()
+	if effective_email.is_empty() and not uname.is_empty():
+		var existing_email := run_git(PackedStringArray(["config", "user.email"]), true)
+		if existing_email["ok"] and not String(existing_email["output"]).is_empty():
+			effective_email = String(existing_email["output"])
+		else:
+			effective_email = _make_fallback_email(uname)
+	if not effective_email.is_empty():
+		var email_res := run_git(PackedStringArray(["config", "user.email", effective_email]), true)
 		logs.append("[Set user.email]\n%s" % (String(email_res["output"]) if not String(email_res["output"]).is_empty() else "OK"))
 		if not email_res["ok"]:
 			ok = false
 
-	# If local repo has no commits yet and origin is set, fetch & link index to origin/<branch> without touching local edits
-	var head_res := run_git(PackedStringArray(["rev-parse", "--verify", "HEAD"]), true)
-	if ok and not head_res["ok"] and not url.is_empty():
-		var target_branch := default_branch if not default_branch.is_empty() else "main"
+	if not token.strip_edges().is_empty():
+		var saved_tok := save_git_token(url, token)
+		logs.append("[Save GitHub Token]\n%s" % ("Saved to Windows Credential Manager" if saved_tok else "Could not save via credential helper"))
+
+	var target_branch := default_branch if not default_branch.is_empty() else "main"
+	if ok and not url.is_empty():
 		var fetch_res := run_git(PackedStringArray(["fetch", "origin", target_branch]), true)
 		logs.append("[Fetch origin/%s]\n%s" % [target_branch, String(fetch_res["output"]) if not String(fetch_res["output"]).is_empty() else "OK"])
-		if fetch_res["ok"]:
+		if not fetch_res["ok"]:
+			var f_err := String(fetch_res["output"]).to_lower()
+			var st := "auth_failed" if (f_err.contains("auth") or f_err.contains("403") or f_err.contains("401") or f_err.contains("logon") or f_err.contains("credential")) else "network_error"
+			return {
+				"ok": false,
+				"status": st,
+				"message": "GitHub login/fetch failed. Browser popup me sign in karein ya GitHub Token daalein.",
+				"log": "\n".join(logs),
+			}
+
+		var head_res := run_git(PackedStringArray(["rev-parse", "--verify", "HEAD"]), true)
+		if not head_res["ok"]:
 			var gitignore_path := get_repo_root() + "/.gitignore"
 			if not FileAccess.file_exists(gitignore_path):
 				run_git(PackedStringArray(["checkout", "origin/" + target_branch, "--", ".gitignore"]), true)
@@ -129,10 +207,33 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 			logs.append("[Link to origin/%s]\n%s" % [target_branch, String(reset_res["output"]) if not String(reset_res["output"]).is_empty() else "OK"])
 			if reset_res["ok"]:
 				run_git(PackedStringArray(["branch", "-u", "origin/" + target_branch, target_branch]), true)
-		else:
-			ok = false
 
-	return {"ok": ok, "log": "\n".join(logs)}
+		# Verify push (write) permission without modifying GitHub
+		var dry_res := run_git(PackedStringArray(["push", "--dry-run", "origin", target_branch]), true)
+		var dry_out := String(dry_res["output"])
+		logs.append("[Verify Push Access]\n%s" % (dry_out if not dry_out.is_empty() else "OK"))
+		if not dry_res["ok"]:
+			var low := dry_out.to_lower()
+			if low.contains("403") or low.contains("denied") or low.contains("write access") or low.contains("unable to access") or low.contains("permission"):
+				return {
+					"ok": false,
+					"status": "need_collaborator",
+					"message": "Login OK, lekin aapko repo par Push (Write) access nahi mila hai! Repo owner se GitHub Collaborators me apna username add karwayein.",
+					"log": "\n".join(logs),
+				}
+			return {
+				"ok": false,
+				"status": "auth_failed",
+				"message": "GitHub sign-in verify nahi hua. Browser popup me login karein ya GitHub Token paste karein.",
+				"log": "\n".join(logs),
+			}
+
+	return {
+		"ok": ok,
+		"status": "connected",
+		"message": "Connected! Pull & Push dono ready hain.",
+		"log": "\n".join(logs),
+	}
 
 
 static func inspect_repo() -> Dictionary:

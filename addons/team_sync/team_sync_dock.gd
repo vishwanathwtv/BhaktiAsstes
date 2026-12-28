@@ -18,6 +18,11 @@ var _settings_panel: PanelContainer
 var _remote_edit: LineEdit
 var _name_edit: LineEdit
 var _email_edit: LineEdit
+var _token_edit: LineEdit
+var _save_cfg_btn: Button
+var _setup_status_lbl: Label
+var _setup_action_btn: Button
+var _setup_action_url: String = ""
 var _files_header_lbl: Label
 var _filter_chk: CheckButton
 var _files_box: VBoxContainer
@@ -117,12 +122,13 @@ func _build_ui() -> void:
 	_settings_panel.add_child(s_vbox)
 
 	var s_hdr := Label.new()
-	s_hdr.text = "GitHub / GitLab Repository Setup"
+	s_hdr.text = "Easy GitHub Connect (2-Step Setup)"
 	s_hdr.modulate = Color(1.0, 0.82, 0.45)
 	s_vbox.add_child(s_hdr)
 
 	_remote_edit = LineEdit.new()
 	_remote_edit.placeholder_text = "https://github.com/username/repo.git"
+	_remote_edit.tooltip_text = "Team GitHub repo URL (auto-filled)"
 	s_vbox.add_child(_remote_edit)
 
 	var id_row := HBoxContainer.new()
@@ -130,19 +136,52 @@ func _build_ui() -> void:
 	s_vbox.add_child(id_row)
 
 	_name_edit = LineEdit.new()
-	_name_edit.placeholder_text = "Your Name"
+	_name_edit.placeholder_text = "Your Name (e.g. Rahul)"
 	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	id_row.add_child(_name_edit)
 
 	_email_edit = LineEdit.new()
-	_email_edit.placeholder_text = "your@email.com"
+	_email_edit.placeholder_text = "Email (optional)"
 	_email_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	id_row.add_child(_email_edit)
 
-	var save_cfg_btn := Button.new()
-	save_cfg_btn.text = "Save Repo & Identity"
-	save_cfg_btn.pressed.connect(_on_save_config_pressed)
-	s_vbox.add_child(save_cfg_btn)
+	var tok_row := HBoxContainer.new()
+	tok_row.add_theme_constant_override(&"separation", 4)
+	s_vbox.add_child(tok_row)
+
+	_token_edit = LineEdit.new()
+	_token_edit.placeholder_text = "GitHub Token (optional - sirf tab jab browser login na ho)"
+	_token_edit.secret = true
+	_token_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tok_row.add_child(_token_edit)
+
+	var get_tok_btn := Button.new()
+	get_tok_btn.text = "Get Token"
+	get_tok_btn.tooltip_text = "Open GitHub in browser to create a 1-click access token"
+	get_tok_btn.pressed.connect(func() -> void:
+		OS.shell_open("https://github.com/settings/tokens/new?scopes=repo&description=Godot+Team+Sync")
+	)
+	tok_row.add_child(get_tok_btn)
+
+	_save_cfg_btn = Button.new()
+	_save_cfg_btn.text = "Connect & Verify GitHub"
+	_save_cfg_btn.modulate = Color(0.65, 1.0, 0.78)
+	_save_cfg_btn.pressed.connect(_on_save_config_pressed)
+	s_vbox.add_child(_save_cfg_btn)
+
+	_setup_status_lbl = Label.new()
+	_setup_status_lbl.visible = false
+	_setup_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_setup_status_lbl.add_theme_font_size_override(&"font_size", 11)
+	s_vbox.add_child(_setup_status_lbl)
+
+	_setup_action_btn = Button.new()
+	_setup_action_btn.visible = false
+	_setup_action_btn.pressed.connect(func() -> void:
+		if not _setup_action_url.is_empty():
+			OS.shell_open(_setup_action_url)
+	)
+	s_vbox.add_child(_setup_action_btn)
 
 	add_child(HSeparator.new())
 
@@ -828,27 +867,67 @@ func _on_save_config_pressed() -> void:
 	var url := _remote_edit.text.strip_edges()
 	var uname := _name_edit.text.strip_edges()
 	var uemail := _email_edit.text.strip_edges()
+	var tok := _token_edit.text.strip_edges() if _token_edit != null else ""
 	var default_branch := String(_repo_info.get("default_branch", "main"))
 
-	if url.is_empty() and uname.is_empty() and uemail.is_empty():
-		_append_log("[color=yellow]Enter Remote URL or Name/Email first.[/color]")
+	if url.is_empty():
+		url = String(_repo_info.get("default_remote_url", ""))
+		_remote_edit.text = url
+
+	if uname.is_empty():
+		_show_setup_status("Apna Name upar likhein (e.g. Rahul), phir Connect click karein.", Color(1.0, 0.78, 0.4))
 		return
 
-	_set_busy(true, "[color=#88ccff]Linking & saving Git configuration...[/color]")
+	if _save_cfg_btn:
+		_save_cfg_btn.disabled = true
+	if _setup_action_btn:
+		_setup_action_btn.visible = false
+	_show_setup_status("GitHub se connect aur verify ho raha hai... (browser popup aaye to Sign In karein)", Color(0.65, 0.88, 1.0))
+	_set_busy(true, "[color=#88ccff]Connecting & verifying GitHub...[/color]")
 	WorkerThreadPool.add_task(func() -> void:
-		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail)
-		call_deferred("_on_save_config_finished", res)
+		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok)
+		call_deferred("_on_save_config_finished", res, url)
 	)
 
 
-func _on_save_config_finished(res: Dictionary) -> void:
+func _show_setup_status(msg: String, col: Color) -> void:
+	if _setup_status_lbl == null:
+		return
+	_setup_status_lbl.text = msg
+	_setup_status_lbl.modulate = col
+	_setup_status_lbl.visible = not msg.is_empty()
+
+
+func _on_save_config_finished(res: Dictionary, url: String = "") -> void:
 	_set_busy(false)
+	if _save_cfg_btn:
+		_save_cfg_btn.disabled = false
 	_append_log(String(res.get("log", "")))
+	var st := String(res.get("status", ""))
+	var msg := String(res.get("message", ""))
+	if _setup_action_btn:
+		_setup_action_btn.visible = false
+		_setup_action_url = ""
+
 	if res.get("ok", false):
-		_append_log("[color=#66ee88]Repository linked & configuration saved![/color]")
+		if _token_edit:
+			_token_edit.text = ""
+		_show_setup_status("Connected! Pull & Push dono ready hain.", Color(0.62, 0.96, 0.72))
+		_append_log("[color=#66ee88]%s[/color]" % (msg if not msg.is_empty() else "Connected!"))
 		_settings_btn.button_pressed = false
 	else:
-		_append_log("[color=red]Setup failed. Check Git installation, URL, or internet/auth.[/color]")
+		_show_setup_status(msg if not msg.is_empty() else "Connection failed. Check Setup log.", Color(1.0, 0.55, 0.5))
+		_append_log("[color=red]%s[/color]" % (msg if not msg.is_empty() else "Setup failed."))
+		if st == "no_git" and _setup_action_btn:
+			_setup_action_url = "https://git-scm.com/download/win"
+			_setup_action_btn.text = "Download Git for Windows"
+			_setup_action_btn.visible = true
+		elif st == "need_collaborator" and _setup_action_btn:
+			var base := url.strip_edges().trim_suffix(".git")
+			if not base.is_empty():
+				_setup_action_url = base + "/settings/access"
+				_setup_action_btn.text = "Open Repo Collaborators (Owner Add Karega)"
+				_setup_action_btn.visible = true
 	refresh_status()
 
 
