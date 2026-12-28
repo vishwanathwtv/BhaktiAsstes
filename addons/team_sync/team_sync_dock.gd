@@ -560,12 +560,14 @@ func refresh_status() -> void:
 
 	_branch_lbl.text = "Branch: %s" % branch
 	if not git_installed:
-		_remote_lbl.text = "Git is NOT installed on this PC! Install Git for Windows (git-scm.com)."
-		_remote_lbl.modulate = Color(1.0, 0.42, 0.42)
-		_sync_badge.text = "No Git"
-		_sync_badge.modulate = Color(1.0, 0.42, 0.42)
+		_remote_lbl.text = "Portable Git ready (No PC install!) — click 'Connect & Verify GitHub'"
+		_remote_lbl.modulate = Color(1.0, 0.78, 0.42)
+		_sync_badge.text = "1-Click Setup"
+		_sync_badge.modulate = Color(1.0, 0.78, 0.42)
+		if not _settings_panel.visible:
+			_settings_btn.button_pressed = true
 	elif not has_git:
-		_remote_lbl.text = "Git not linked on this PC! Click 'Save Repo & Identity' in Setup."
+		_remote_lbl.text = "Git not linked on this PC! Click 'Connect & Verify GitHub' in Setup."
 		_remote_lbl.modulate = Color(1.0, 0.65, 0.38)
 		_sync_badge.text = "Not Linked"
 		_sync_badge.modulate = Color(1.0, 0.65, 0.38)
@@ -596,9 +598,9 @@ func refresh_status() -> void:
 
 	var rem_commit := String(_repo_info.get("last_remote_commit", ""))
 	if not git_installed:
-		_remote_info_lbl.text = "Install Git for Windows first, then restart Godot."
+		_remote_info_lbl.text = "Enter Name above & click 'Connect & Verify GitHub' (no PC install needed)."
 	elif not has_git:
-		_remote_info_lbl.text = "Enter Name/Email above & click 'Save Repo & Identity' to link this folder."
+		_remote_info_lbl.text = "Enter Name above & click 'Connect & Verify GitHub' to link this folder."
 	elif not rem_commit.is_empty():
 		_remote_info_lbl.text = "Latest remote: %s" % rem_commit
 	elif remote.is_empty():
@@ -882,12 +884,87 @@ func _on_save_config_pressed() -> void:
 		_save_cfg_btn.disabled = true
 	if _setup_action_btn:
 		_setup_action_btn.visible = false
+
+	if not GitRunner.is_git_installed():
+		_download_portable_git_then_connect(url, default_branch, uname, uemail, tok)
+		return
+
 	_show_setup_status("GitHub se connect aur verify ho raha hai... (browser popup aaye to Sign In karein)", Color(0.65, 0.88, 1.0))
 	_set_busy(true, "[color=#88ccff]Connecting & verifying GitHub...[/color]")
 	WorkerThreadPool.add_task(func() -> void:
 		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok)
 		call_deferred("_on_save_config_finished", res, url)
 	)
+
+
+func _download_portable_git_then_connect(url: String, default_branch: String, uname: String, uemail: String, tok: String) -> void:
+	var zip_path := ProjectSettings.globalize_path("user://team_sync_mingit.zip")
+	var http := HTTPRequest.new()
+	http.use_threads = true
+	http.max_redirects = 10
+	http.download_file = zip_path
+	add_child(http)
+
+	var timer := Timer.new()
+	timer.wait_time = 0.4
+	timer.timeout.connect(func() -> void:
+		if is_instance_valid(http):
+			var mb := float(http.get_downloaded_bytes()) / (1024.0 * 1024.0)
+			var tot := float(http.get_body_size()) / (1024.0 * 1024.0)
+			if tot > 0.1:
+				_show_setup_status("Portable Git setup ho raha hai (No PC install): %.1f / %.1f MB..." % [mb, tot], Color(0.65, 0.88, 1.0))
+			else:
+				_show_setup_status("Portable Git download ho raha hai (No PC install): %.1f MB..." % mb, Color(0.65, 0.88, 1.0))
+	)
+	add_child(timer)
+
+	_show_setup_status("Portable Git download start ho raha hai (~46 MB, PC me kuch install nahi hoga)...", Color(0.65, 0.88, 1.0))
+	_set_busy(true, "[color=#88ccff]Downloading Portable Git inside Godot (no PC install)...[/color]")
+
+	http.request_completed.connect(func(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+		if is_instance_valid(timer):
+			timer.stop()
+			timer.queue_free()
+		if is_instance_valid(http):
+			http.queue_free()
+
+		if result != HTTPRequest.RESULT_SUCCESS or response_code < 200 or response_code >= 300:
+			_set_busy(false)
+			if _save_cfg_btn:
+				_save_cfg_btn.disabled = false
+			var err_msg := "Portable Git download failed (code %d / HTTP %d). Internet check karein aur dubara click karein." % [result, response_code]
+			_show_setup_status(err_msg, Color(1.0, 0.5, 0.5))
+			_append_log("[color=red]%s[/color]" % err_msg)
+			return
+
+		_show_setup_status("Portable Git extract & connect ho raha hai...", Color(0.65, 0.88, 1.0))
+		WorkerThreadPool.add_task(func() -> void:
+			var ext_res := GitRunner.extract_portable_git_zip(zip_path)
+			DirAccess.remove_absolute(zip_path)
+			if not ext_res.get("ok", false):
+				var fail := {
+					"ok": false,
+					"status": "no_git",
+					"message": "Portable Git extract failed: %s" % String(ext_res.get("error", "")),
+					"log": String(ext_res.get("error", "")),
+				}
+				call_deferred("_on_save_config_finished", fail, url)
+				return
+			var link_res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok)
+			call_deferred("_on_save_config_finished", link_res, url)
+		)
+	)
+
+	var req_err := http.request(GitRunner.PORTABLE_GIT_URL)
+	if req_err != OK:
+		timer.queue_free()
+		http.queue_free()
+		_set_busy(false)
+		if _save_cfg_btn:
+			_save_cfg_btn.disabled = false
+		_show_setup_status("Could not start download (err %d)." % req_err, Color(1.0, 0.5, 0.5))
+		return
+	timer.start()
 
 
 func _show_setup_status(msg: String, col: Color) -> void:

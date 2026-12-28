@@ -5,15 +5,71 @@ extends RefCounted
 ## Runs all commands scoped to the project root (ProjectSettings.globalize_path("res://")).
 
 
+const PORTABLE_GIT_URL := "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-busybox-64-bit.zip"
+
+static var _cached_git_exe: String = ""
+
+
 static func get_repo_root() -> String:
 	return ProjectSettings.globalize_path("res://").rstrip("/\\")
 
 
+static func get_portable_git_dir() -> String:
+	return ProjectSettings.globalize_path("user://team_sync_git").rstrip("/\\")
+
+
+static func clear_git_exe_cache() -> void:
+	_cached_git_exe = ""
+
+
+static func get_git_exe() -> String:
+	if not _cached_git_exe.is_empty():
+		if _cached_git_exe == "git" or FileAccess.file_exists(_cached_git_exe):
+			return _cached_git_exe
+		_cached_git_exe = ""
+
+	var portable := get_portable_git_dir() + "/cmd/git.exe"
+	if FileAccess.file_exists(portable):
+		_cached_git_exe = portable
+		return _cached_git_exe
+
+	var bundled := get_repo_root() + "/addons/team_sync/git/cmd/git.exe"
+	if FileAccess.file_exists(bundled):
+		_cached_git_exe = bundled
+		return _cached_git_exe
+
+	var candidates := PackedStringArray([
+		"C:/Program Files/Git/cmd/git.exe",
+		"C:/Program Files (x86)/Git/cmd/git.exe",
+	])
+	var local_app := OS.get_environment("LOCALAPPDATA").replace("\\", "/")
+	if not local_app.is_empty():
+		candidates.append(local_app + "/Programs/Git/cmd/git.exe")
+	var user_prof := OS.get_environment("USERPROFILE").replace("\\", "/")
+	if not user_prof.is_empty():
+		candidates.append(user_prof + "/scoop/apps/git/current/cmd/git.exe")
+
+	for c in candidates:
+		if FileAccess.file_exists(c):
+			_cached_git_exe = c
+			return _cached_git_exe
+
+	var out := []
+	if OS.execute("git", PackedStringArray(["--version"]), out, true) == 0:
+		_cached_git_exe = "git"
+		return _cached_git_exe
+
+	return ""
+
+
 static func run_git(args: PackedStringArray, trim_leading: bool = false) -> Dictionary:
+	var exe := get_git_exe()
+	if exe.is_empty():
+		return {"ok": false, "code": -1, "output": "Git executable not found."}
 	var full_args := PackedStringArray(["-C", get_repo_root()])
 	full_args.append_array(args)
 	var out := []
-	var code := OS.execute("git", full_args, out, true)
+	var code := OS.execute(exe, full_args, out, true)
 	var text := ""
 	if out.size() > 0:
 		text = str(out[0]).strip_edges(trim_leading, true)
@@ -71,9 +127,43 @@ static func load_shared_config() -> Dictionary:
 
 
 static func is_git_installed() -> bool:
-	var out := []
-	var code := OS.execute("git", PackedStringArray(["--version"]), out, true)
-	return code == 0
+	return not get_git_exe().is_empty()
+
+
+static func extract_portable_git_zip(zip_path: String) -> Dictionary:
+	var reader := ZIPReader.new()
+	var err := reader.open(zip_path)
+	if err != OK:
+		return {"ok": false, "error": "ZIP open failed (err %d)" % err}
+
+	var dest_root := get_portable_git_dir()
+	DirAccess.make_dir_recursive_absolute(dest_root)
+	var count := 0
+	for entry in reader.get_files():
+		var norm := entry.replace("\\", "/")
+		if norm.contains("..") or norm.begins_with("/") or norm.find(":") != -1:
+			continue
+		if norm.ends_with("/"):
+			DirAccess.make_dir_recursive_absolute(dest_root + "/" + norm.trim_suffix("/"))
+			continue
+		var target := dest_root + "/" + norm
+		var parent := target.get_base_dir()
+		if not DirAccess.dir_exists_absolute(parent):
+			DirAccess.make_dir_recursive_absolute(parent)
+		var data := reader.read_file(entry)
+		var f := FileAccess.open(target, FileAccess.WRITE)
+		if f == null:
+			reader.close()
+			return {"ok": false, "error": "Could not write %s" % target}
+		f.store_buffer(data)
+		f.close()
+		count += 1
+
+	reader.close()
+	clear_git_exe_cache()
+	if not FileAccess.file_exists(dest_root + "/cmd/git.exe"):
+		return {"ok": false, "error": "Extracted %d files, but cmd/git.exe missing." % count}
+	return {"ok": true, "files": count}
 
 
 static func has_git_repo() -> bool:
@@ -112,25 +202,30 @@ static func save_git_token(url: String, token: String) -> bool:
 	var host := _extract_host(url)
 	if host.is_empty():
 		host = "github.com"
-	if not OS.has_method(&"execute_with_pipe"):
+
+	var cred_dir := get_portable_git_dir()
+	DirAccess.make_dir_recursive_absolute(cred_dir)
+	var cred_file := (cred_dir + "/.git-credentials").replace("\\", "/")
+
+	var lines := PackedStringArray()
+	if FileAccess.file_exists(cred_file):
+		var rf := FileAccess.open(cred_file, FileAccess.READ)
+		if rf != null:
+			for old_line in rf.get_as_text().split("\n", false):
+				var t := old_line.strip_edges()
+				if not t.is_empty() and not t.ends_with("@" + host):
+					lines.append(t)
+			rf.close()
+	lines.append("https://x-access-token:%s@%s" % [clean_tok, host])
+
+	var wf := FileAccess.open(cred_file, FileAccess.WRITE)
+	if wf == null:
 		return false
-	var pipe_info: Dictionary = OS.execute_with_pipe("git", PackedStringArray(["credential", "approve"]), false)
-	var stdio: FileAccess = pipe_info.get("stdio", null)
-	var pid := int(pipe_info.get("pid", -1))
-	if stdio == null or pid <= 0:
-		return false
-	var payload := "protocol=https\nhost=%s\nusername=x-access-token\npassword=%s\n\n" % [host, clean_tok]
-	stdio.store_string(payload)
-	stdio.close()
-	var tries := 0
-	while OS.is_process_running(pid) and tries < 50:
-		OS.delay_msec(50)
-		tries += 1
-	var exit_code := OS.get_process_exit_code(pid)
-	if exit_code == 0:
-		run_git(PackedStringArray(["config", "--local", "credential.https://%s.username" % host, "x-access-token"]), true)
-		return true
-	return false
+	wf.store_string("\n".join(lines) + "\n")
+	wf.close()
+
+	var cfg_res := run_git(PackedStringArray(["config", "--local", "credential.helper", "store --file=\"%s\"" % cred_file]), true)
+	return cfg_res["ok"]
 
 
 static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String, token: String = "") -> Dictionary:
