@@ -2767,7 +2767,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArray:scale")
+tracks/5/path = NodePath("GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArrayGrp:scale")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -3135,7 +3135,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArray:scale")
+tracks/5/path = NodePath("GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArrayGrp:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -3548,10 +3548,10 @@ pivot_offset_ratio = Vector2(0.5, 1)
 script = ExtResource("2_1typt")
 metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
 
-[node name="TriangolarArray" type="Node2D" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase" unique_id=897599672]
+[node name="TriangolarArrayGrp" type="Node2D" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase" unique_id=897599672]
 position = Vector2(7.969795, 46.417175)
 
-[node name="TriangolarArray1a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArray" unique_id=221132153]
+[node name="TriangolarArray1a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArrayGrp" unique_id=221132153]
 self_modulate = Color(1, 1, 1, 0.7764706)
 material = SubResource("ShaderMaterial_27h5i")
 offset_right = 1.0
@@ -3562,7 +3562,7 @@ script = ExtResource("2_1typt")
 metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
 metadata/_edit_use_anchors_ = true
 
-[node name="TriangolarArray2a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArray" unique_id=1664302485]
+[node name="TriangolarArray2a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArrayGrp" unique_id=1664302485]
 self_modulate = Color(1, 1, 1, 0.47058824)
 material = SubResource("ShaderMaterial_gpq1f")
 offset_right = 1.0
@@ -3574,7 +3574,7 @@ script = ExtResource("2_1typt")
 metadata/_custom_type_script = "uid://dyp1cp1x4sdpx"
 metadata/_edit_use_anchors_ = true
 
-[node name="TriangolarArray3a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArray" unique_id=6449690]
+[node name="TriangolarArray3a" type="ColorRect" parent="GfxAll/GfxPosition/MainBgGrp/BlueBase/TriangolarArrayGrp" unique_id=6449690]
 self_modulate = Color(1, 1, 1, 0.10980392)
 material = SubResource("ShaderMaterial_3ixh2")
 offset_right = 1.0
@@ -3597,24 +3597,24 @@ theme_override_constants/separation = 10
 self_modulate = Color(1, 1, 1, 0.99713135)
 clip_contents = true
 layout_mode = 2
-text = "SESSION"
+text = "SESSION1"
 label_settings = SubResource("LabelSettings_mopsv")
 uppercase = true
 language = "en"
 script = ExtResource("8_nqhng")
-CustomText = "SESSION"
+CustomText = "SESSION1"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="E1_HeaderText2" type="Label" parent="GfxAll/GfxPosition/Upperdata/HBoxContainer" unique_id=47205407]
 self_modulate = Color(1, 1, 1, 0.99713135)
 clip_contents = true
 layout_mode = 2
-text = "SUMMARY1"
+text = "SUMMARY"
 label_settings = SubResource("LabelSettings_27h5i")
 uppercase = true
 language = "en"
 script = ExtResource("8_nqhng")
-CustomText = "SUMMARY1"
+CustomText = "SUMMARY"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="E1_SubHeaderText1" type="MarginContainer" parent="GfxAll/GfxPosition/Upperdata/HBoxContainer" unique_id=1208678717]
@@ -3691,7 +3691,7 @@ offset_left = -214.37
 offset_top = 18.23999
 offset_right = -134.37
 offset_bottom = 46.23999
-text = "DAY-1"
+text = "DAY-2"
 label_settings = SubResource("LabelSettings_bya0l")
 horizontal_alignment = 1
 uppercase = true
@@ -3699,7 +3699,7 @@ language = "en"
 script = ExtResource("8_nqhng")
 UseMaxWidth = true
 MaxWidth = 80.0
-CustomText = "DAY-1"
+CustomText = "DAY-2"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="A0_Highlight" type="Node2D" parent="GfxAll/GfxPosition/DataGrp/DataMask/StatGrp" unique_id=1156545006 node_paths=PackedStringArray("MaamlaList")]
