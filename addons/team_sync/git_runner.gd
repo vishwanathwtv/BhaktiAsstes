@@ -297,7 +297,7 @@ static func stage_selected_changes(rel_path: String, selected_diff_indices: Pack
 			if not keep and is_tscn:
 				var body := line.substr(1).strip_edges()
 				if body.begins_with("[ext_resource "):
-					var eid := _extract_attr(body, "id=\"")
+					var eid := _extract_attr(body, " id=\"")
 					if not eid.is_empty() and needed_ext_ids.has(eid):
 						keep = true
 			if keep:
@@ -492,14 +492,22 @@ static func _is_tscn_single_noise(trimmed_line: String) -> bool:
 	return false
 
 
+static func _strip_typed_array_wrapper(val: String) -> String:
+	if val.begins_with("Array[") and val.ends_with(")"):
+		var open_p := val.find("](")
+		if open_p != -1:
+			return val.substr(open_p + 2, val.length() - open_p - 3)
+	return val
+
+
 static func _is_tscn_pair_noise(key: String, old_val: String, new_val: String, old_ext: Dictionary, new_ext: Dictionary) -> bool:
 	if key.begins_with("metadata/"):
 		return true
 	if old_val.is_valid_float() and new_val.is_valid_float():
 		if absf(old_val.to_float() - new_val.to_float()) < 0.001:
 			return true
-	var d_old := _format_tscn_value(old_val, old_ext)
-	var d_new := _format_tscn_value(new_val, new_ext)
+	var d_old := _strip_typed_array_wrapper(_format_tscn_value(old_val, old_ext))
+	var d_new := _strip_typed_array_wrapper(_format_tscn_value(new_val, new_ext))
 	if d_old == d_new:
 		return true
 	return false
@@ -532,7 +540,7 @@ static func _collect_ext_resources(file_lines: PackedStringArray, out_map: Dicti
 	for raw_line in file_lines:
 		var line := raw_line.strip_edges()
 		if line.begins_with("[ext_resource "):
-			var eid := _extract_attr(line, "id=\"")
+			var eid := _extract_attr(line, " id=\"")
 			var rpath := _extract_attr(line, "path=\"")
 			if not eid.is_empty() and not rpath.is_empty():
 				out_map[eid] = rpath.get_file()
@@ -546,14 +554,14 @@ static func _collect_ext_resources_from_diff(raw_diff: String, old_map: Dictiona
 		if line.begins_with("-") and not line.begins_with("---"):
 			var body := line.substr(1).strip_edges()
 			if body.begins_with("[ext_resource "):
-				var eid := _extract_attr(body, "id=\"")
+				var eid := _extract_attr(body, " id=\"")
 				var rpath := _extract_attr(body, "path=\"")
 				if not eid.is_empty() and not rpath.is_empty():
 					old_map[eid] = rpath.get_file()
 		elif line.begins_with("+") and not line.begins_with("+++"):
 			var body2 := line.substr(1).strip_edges()
 			if body2.begins_with("[ext_resource "):
-				var eid2 := _extract_attr(body2, "id=\"")
+				var eid2 := _extract_attr(body2, " id=\"")
 				var rpath2 := _extract_attr(body2, "path=\"")
 				if not eid2.is_empty() and not rpath2.is_empty():
 					new_map[eid2] = rpath2.get_file()
@@ -631,7 +639,7 @@ static func _format_tscn_section(header_line: String) -> String:
 		return "%s (%s)" % [name_val, type_val]
 	if not name_val.is_empty():
 		return name_val
-	var id_val := _extract_attr(header_line, "id=\"")
+	var id_val := _extract_attr(header_line, " id=\"")
 	if header_line.begins_with("[sub_resource") and not type_val.is_empty():
 		return "%s (%s)" % [id_val, type_val]
 	if header_line.begins_with("[gd_scene"):
