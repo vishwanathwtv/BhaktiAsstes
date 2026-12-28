@@ -3213,14 +3213,14 @@ offset_right = -75.0
 offset_bottom = 53.051987
 grow_horizontal = 0
 pivot_offset_ratio = Vector2(1, 0.5)
-text = "MATTHEW"
+text = "MATTHEWo"
 label_settings = SubResource("LabelSettings_h520i")
 horizontal_alignment = 2
 language = "en"
 script = ExtResource("13_erhac")
 UseMaxWidth = true
 MaxWidth = 300.0
-CustomText = "MATTHEW"
+CustomText = "MATTHEWo"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="LastName_Mask" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/1stPartnershipGRP/PlayerName" unique_id=1857538700]
