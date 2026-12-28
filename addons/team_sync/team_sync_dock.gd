@@ -199,13 +199,13 @@ func _build_ui() -> void:
 	files_bar.add_child(btn_none)
 
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 175)
+	scroll.custom_minimum_size = Vector2(0, 210)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(scroll)
 
 	_files_box = VBoxContainer.new()
 	_files_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_files_box.add_theme_constant_override(&"separation", 2)
+	_files_box.add_theme_constant_override(&"separation", 4)
 	scroll.add_child(_files_box)
 
 	# 6. Commit & Submit (Push) Section
@@ -333,10 +333,16 @@ func refresh_status() -> void:
 		var path := String(f["path"])
 		var code := String(f["code"])
 		var is_scene := bool(f["is_scene"])
+		var changes: PackedStringArray = f.get("changes", PackedStringArray())
+
+		var item_box := VBoxContainer.new()
+		item_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item_box.add_theme_constant_override(&"separation", 2)
+		_files_box.add_child(item_box)
 
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 4)
-		_files_box.add_child(row)
+		item_box.add_child(row)
 
 		var cb := CheckBox.new()
 		cb.button_pressed = prev_states.get(path, _sort_rank(path, code) <= 3)
@@ -353,6 +359,31 @@ func refresh_status() -> void:
 		else:
 			cb.modulate = Color(0.75, 0.78, 0.85)
 		row.add_child(cb)
+
+		if not changes.is_empty():
+			var diff_margin := MarginContainer.new()
+			diff_margin.add_theme_constant_override(&"margin_left", 24)
+			diff_margin.add_theme_constant_override(&"margin_bottom", 4)
+			item_box.add_child(diff_margin)
+
+			var diff_vbox := VBoxContainer.new()
+			diff_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			diff_vbox.add_theme_constant_override(&"separation", 1)
+			diff_margin.add_child(diff_vbox)
+
+			for ch in changes:
+				var ch_lbl := Label.new()
+				ch_lbl.text = "• " + ch
+				ch_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				ch_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				ch_lbl.add_theme_font_size_override(&"font_size", 11)
+				if ch.begins_with("Added node:"):
+					ch_lbl.modulate = Color(0.62, 0.96, 0.72)
+				elif ch.begins_with("Removed node:"):
+					ch_lbl.modulate = Color(1.0, 0.58, 0.58)
+				else:
+					ch_lbl.modulate = Color(0.78, 0.88, 1.0)
+				diff_vbox.add_child(ch_lbl)
 
 		_file_checks.append({"path": path, "cb": cb, "is_scene": is_scene})
 
