@@ -101,22 +101,25 @@ static func inspect_repo() -> Dictionary:
 					path = path.substr(arrow + 4).strip_edges()
 			if path.begins_with("\"") and path.ends_with("\"") and path.length() >= 2:
 				path = path.substr(1, path.length() - 2)
-			# Skip LibreOffice temp lock files
 			if path.contains(".~lock."):
 				continue
 			var tag := xy.strip_edges()
 			if tag == "??":
 				tag = "NEW"
-			var changes := PackedStringArray()
+			var diff_info := {"changes": [], "is_binary": false}
 			if tag != "NEW":
-				changes = summarize_file_diff(path)
+				diff_info = summarize_file_diff(path)
 			else:
-				changes = PackedStringArray(["New file (not yet committed)"])
+				diff_info = {
+					"changes": [{"id": 0, "text": "New file (not yet committed)", "kind": "add_node", "diff_indices": PackedInt32Array()}],
+					"is_binary": false,
+				}
 			files.append({
 				"code": tag,
 				"path": path,
 				"is_scene": _is_godot_asset(path),
-				"changes": changes,
+				"changes": diff_info["changes"],
+				"is_binary": diff_info["is_binary"],
 			})
 
 	var log_res := run_git(PackedStringArray(["log", "-n", "5", "--format=%h | %an | %ar | %s"]), true)
@@ -138,30 +141,50 @@ static func inspect_repo() -> Dictionary:
 	}
 
 
-static func summarize_file_diff(rel_path: String, max_items: int = 12) -> PackedStringArray:
+static func _get_raw_diff(rel_path: String) -> String:
 	var diff_res := run_git(PackedStringArray(["diff", "HEAD", "--no-color", "--unified=2", "--", rel_path]), false)
 	if not diff_res["ok"] or String(diff_res["output"]).is_empty():
 		diff_res = run_git(PackedStringArray(["diff", "--no-color", "--unified=2", "--", rel_path]), false)
 	var raw := String(diff_res["output"])
+	var cleaned := PackedStringArray()
+	for line in raw.split("\n"):
+		var s := line.strip_edges(false, true)
+		if s.begins_with("warning: in the working copy of"):
+			continue
+		cleaned.append(s)
+	return "\n".join(cleaned)
+
+
+static func summarize_file_diff(rel_path: String, max_items: int = 25) -> Dictionary:
+	var raw := _get_raw_diff(rel_path)
 	if raw.is_empty():
-		return PackedStringArray()
+		return {"changes": [], "is_binary": false}
 
 	var is_tscn := rel_path.to_lower().ends_with(".tscn") or rel_path.to_lower().ends_with(".tres")
 	var file_lines := PackedStringArray()
+	var old_ext_map := {}
+	var new_ext_map := {}
 	if is_tscn:
 		file_lines = _read_file_lines(get_repo_root() + "/" + rel_path)
+		_collect_ext_resources(file_lines, new_ext_map)
+		_collect_ext_resources_from_diff(raw, old_ext_map, new_ext_map)
 
-	var items := PackedStringArray()
+	var changes: Array[Dictionary] = []
 	var current_section := ""
 	var new_line_no := 0
 	var in_hunk := false
 	var lines := raw.split("\n")
 	var i := 0
 	while i < lines.size():
-		var line := lines[i].strip_edges(false, true)
+		var line := lines[i]
 		if line.begins_with("Binary files "):
-			items.append("Binary asset modified")
-			break
+			changes.append({
+				"id": changes.size(),
+				"text": "Binary asset modified",
+				"kind": "info",
+				"diff_indices": PackedInt32Array(),
+			})
+			return {"changes": changes, "is_binary": true}
 		if line.begins_with("@@ "):
 			in_hunk = true
 			new_line_no = _parse_hunk_new_start(line)
@@ -186,16 +209,16 @@ static func summarize_file_diff(rel_path: String, max_items: int = 12) -> Packed
 			continue
 
 		if line.begins_with("-") or line.begins_with("+"):
-			var removed: Array[String] = []
-			var added: Array[String] = []
+			var removed: Array[Dictionary] = []
+			var added: Array[Dictionary] = []
 			while i < lines.size():
-				var cur := lines[i].strip_edges(false, true)
+				var cur := lines[i]
 				if cur.begins_with("-") and not cur.begins_with("---"):
-					removed.append(cur.substr(1))
+					removed.append({"text": cur.substr(1), "idx": i})
 					i += 1
 				elif cur.begins_with("+") and not cur.begins_with("+++"):
 					var body := cur.substr(1)
-					added.append(body)
+					added.append({"text": body, "idx": i})
 					if is_tscn and body.begins_with("["):
 						current_section = _format_tscn_section(body)
 					new_line_no += 1
@@ -204,78 +227,354 @@ static func summarize_file_diff(rel_path: String, max_items: int = 12) -> Packed
 					i += 1
 				else:
 					break
-			_append_change_block(items, is_tscn, current_section, removed, added)
+			_append_change_block(changes, is_tscn, current_section, removed, added, old_ext_map, new_ext_map)
 			continue
 
 		i += 1
 
-	if items.size() > max_items:
-		var extra := items.size() - max_items
-		var trimmed := PackedStringArray()
+	if changes.size() > max_items:
+		var trimmed: Array[Dictionary] = []
 		for k in range(max_items):
-			trimmed.append(items[k])
-		trimmed.append("... (+%d more changes)" % extra)
-		return trimmed
-	return items
+			trimmed.append(changes[k])
+		trimmed.append({
+			"id": -1,
+			"text": "... (+%d more changes)" % (changes.size() - max_items),
+			"kind": "info",
+			"diff_indices": PackedInt32Array(),
+		})
+		return {"changes": trimmed, "is_binary": false}
+
+	return {"changes": changes, "is_binary": false}
 
 
-static func _append_change_block(items: PackedStringArray, is_tscn: bool, section: String, removed: Array[String], added: Array[String]) -> void:
+static func stage_selected_changes(rel_path: String, selected_diff_indices: PackedInt32Array) -> Dictionary:
+	## Applies a line-level partial patch to Git's index for `rel_path` containing ONLY `selected_diff_indices`
+	## (plus any [ext_resource] lines referenced by those selected lines in .tscn files).
+	var raw := _get_raw_diff(rel_path)
+	if raw.is_empty():
+		return {"ok": false, "code": 1, "output": "No diff found for %s" % rel_path}
+
+	var wanted := {}
+	for idx in selected_diff_indices:
+		wanted[int(idx)] = true
+
+	var lines := raw.split("\n")
+	var is_tscn := rel_path.to_lower().ends_with(".tscn") or rel_path.to_lower().ends_with(".tres")
+	var needed_ext_ids := {}
+	if is_tscn:
+		for idx in wanted.keys():
+			if idx >= 0 and idx < lines.size():
+				_collect_referenced_ext_ids(lines[idx], needed_ext_ids)
+
+	var header_lines := PackedStringArray()
+	var hunks := []
+	var cur_hunk := []
+	var cur_old_start := 1
+	var cur_new_start := 1
+	var in_hunk := false
+
+	for i in range(lines.size()):
+		var line := lines[i]
+		if line.begins_with("@@ "):
+			if in_hunk and not cur_hunk.is_empty():
+				hunks.append({"old_start": cur_old_start, "new_start": cur_new_start, "lines": cur_hunk})
+			in_hunk = true
+			cur_old_start = _parse_hunk_old_start(line)
+			cur_new_start = _parse_hunk_new_start(line)
+			cur_hunk = []
+			continue
+		if not in_hunk:
+			if not line.is_empty():
+				header_lines.append(line)
+			continue
+		if line.is_empty() and i == lines.size() - 1:
+			continue
+
+		if line.begins_with(" ") or line.begins_with("\\"):
+			cur_hunk.append(line)
+		elif line.begins_with("-") or line.begins_with("+"):
+			var keep := wanted.has(i)
+			if not keep and is_tscn:
+				var body := line.substr(1).strip_edges()
+				if body.begins_with("[ext_resource "):
+					var eid := _extract_attr(body, "id=\"")
+					if not eid.is_empty() and needed_ext_ids.has(eid):
+						keep = true
+			if keep:
+				cur_hunk.append(line)
+			elif line.begins_with("-"):
+				# Unselected deletion -> preserve as context
+				cur_hunk.append(" " + line.substr(1))
+			# Unselected addition -> omit from patch
+
+	if in_hunk and not cur_hunk.is_empty():
+		hunks.append({"old_start": cur_old_start, "new_start": cur_new_start, "lines": cur_hunk})
+
+	var patch_lines := PackedStringArray()
+	patch_lines.append_array(header_lines)
+	var has_any_change := false
+	for h in hunks:
+		var h_lines: Array = h["lines"]
+		var old_cnt := 0
+		var new_cnt := 0
+		var h_changed := false
+		for hl in h_lines:
+			var s := String(hl)
+			if s.begins_with(" "):
+				old_cnt += 1
+				new_cnt += 1
+			elif s.begins_with("-"):
+				old_cnt += 1
+				h_changed = true
+			elif s.begins_with("+"):
+				new_cnt += 1
+				h_changed = true
+		if not h_changed:
+			continue
+		has_any_change = true
+		patch_lines.append("@@ -%d,%d +%d,%d @@" % [int(h["old_start"]), old_cnt, int(h["new_start"]), new_cnt])
+		for hl in h_lines:
+			patch_lines.append(String(hl))
+
+	if not has_any_change:
+		return {"ok": false, "code": 1, "output": "No selected hunks to stage."}
+
+	var patch_path := get_repo_root() + "/.git/team_sync_partial.patch"
+	var f := FileAccess.open(patch_path, FileAccess.WRITE)
+	if f == null:
+		return {"ok": false, "code": 1, "output": "Could not write temp patch file."}
+	f.store_string("\n".join(patch_lines) + "\n")
+	f.close()
+
+	var apply_res := run_git(PackedStringArray(["apply", "--cached", "--whitespace=nowarn", patch_path]), true)
+	DirAccess.remove_absolute(patch_path)
+	return apply_res
+
+
+static func _append_change_block(
+	changes: Array[Dictionary],
+	is_tscn: bool,
+	section: String,
+	removed: Array[Dictionary],
+	added: Array[Dictionary],
+	old_ext_map: Dictionary,
+	new_ext_map: Dictionary
+) -> void:
 	if is_tscn:
 		var matched_added := {}
-		for r in removed:
-			var r_trim := r.strip_edges()
+		for r_item in removed:
+			var r_trim := String(r_item["text"]).strip_edges()
+			var r_idx := int(r_item["idx"])
 			if r_trim.is_empty():
 				continue
-			if r_trim.begins_with("[node "):
-				items.append("Removed node: %s" % _format_tscn_section(r_trim))
+			if r_trim.begins_with("[ext_resource ") or r_trim.begins_with("[gd_scene") or r_trim.begins_with("[sub_resource "):
 				continue
+			if r_trim.begins_with("[node "):
+				changes.append({
+					"id": changes.size(),
+					"text": "Removed node: %s" % _format_tscn_section(r_trim),
+					"kind": "remove_node",
+					"diff_indices": PackedInt32Array([r_idx]),
+				})
+				continue
+
 			var r_eq := r_trim.find(" = ")
 			if r_eq != -1:
 				var r_key := r_trim.substr(0, r_eq).strip_edges()
 				var r_val := r_trim.substr(r_eq + 3).strip_edges()
 				var found_idx := -1
-				for a_idx in range(added.size()):
-					if matched_added.has(a_idx):
+				for a_i in range(added.size()):
+					if matched_added.has(a_i):
 						continue
-					var a_trim := added[a_idx].strip_edges()
+					var a_trim := String(added[a_i]["text"]).strip_edges()
 					if a_trim.begins_with(r_key + " = "):
-						found_idx = a_idx
+						found_idx = a_i
 						break
 				if found_idx != -1:
 					matched_added[found_idx] = true
-					var a_val := added[found_idx].strip_edges().substr(r_key.length() + 3).strip_edges()
+					var a_item: Dictionary = added[found_idx]
+					var a_idx := int(a_item["idx"])
+					var a_val := String(a_item["text"]).strip_edges().substr(r_key.length() + 3).strip_edges()
+					if _is_tscn_pair_noise(r_key, r_val, a_val, old_ext_map, new_ext_map):
+						continue
+					var disp_old := _format_tscn_value(r_val, old_ext_map)
+					var disp_new := _format_tscn_value(a_val, new_ext_map)
+					if disp_old == disp_new:
+						continue
 					var prefix := ("%s: " % section) if not section.is_empty() else ""
-					items.append("%s%s: %s -> %s" % [prefix, r_key, r_val, a_val])
+					changes.append({
+						"id": changes.size(),
+						"text": "%s%s: %s -> %s" % [prefix, _format_prop_key(r_key), disp_old, disp_new],
+						"kind": "edit",
+						"diff_indices": PackedInt32Array([r_idx, a_idx]),
+					})
 					continue
-			var prefix2 := ("%s: " % section) if not section.is_empty() else ""
-			items.append("%s- %s" % [prefix2, r_trim])
-
-		for a_idx in range(added.size()):
-			if matched_added.has(a_idx):
+			if _is_tscn_single_noise(r_trim):
 				continue
-			var a_trim := added[a_idx].strip_edges()
+			var prefix2 := ("%s: " % section) if not section.is_empty() else ""
+			changes.append({
+				"id": changes.size(),
+				"text": "%s- %s" % [prefix2, r_trim],
+				"kind": "edit",
+				"diff_indices": PackedInt32Array([r_idx]),
+			})
+
+		for a_i in range(added.size()):
+			if matched_added.has(a_i):
+				continue
+			var a_item: Dictionary = added[a_i]
+			var a_trim := String(a_item["text"]).strip_edges()
+			var a_idx := int(a_item["idx"])
 			if a_trim.is_empty():
 				continue
+			if a_trim.begins_with("[ext_resource ") or a_trim.begins_with("[gd_scene") or a_trim.begins_with("[sub_resource "):
+				continue
 			if a_trim.begins_with("[node "):
-				items.append("Added node: %s" % _format_tscn_section(a_trim))
-			else:
-				var prefix3 := ("%s: " % section) if not section.is_empty() else ""
-				items.append("%s+ %s" % [prefix3, a_trim])
+				changes.append({
+					"id": changes.size(),
+					"text": "Added node: %s" % _format_tscn_section(a_trim),
+					"kind": "add_node",
+					"diff_indices": PackedInt32Array([a_idx]),
+				})
+				continue
+			if _is_tscn_single_noise(a_trim):
+				continue
+			var prefix3 := ("%s: " % section) if not section.is_empty() else ""
+			changes.append({
+				"id": changes.size(),
+				"text": "%s+ %s" % [prefix3, _format_tscn_prop_line(a_trim, new_ext_map)],
+				"kind": "edit",
+				"diff_indices": PackedInt32Array([a_idx]),
+			})
 	else:
 		var pair_count := mini(removed.size(), added.size())
 		for idx in range(pair_count):
-			var r_s := removed[idx].strip_edges()
-			var a_s := added[idx].strip_edges()
+			var r_s := String(removed[idx]["text"]).strip_edges()
+			var a_s := String(added[idx]["text"]).strip_edges()
+			var r_i := int(removed[idx]["idx"])
+			var a_i := int(added[idx]["idx"])
 			if not r_s.is_empty() or not a_s.is_empty():
-				items.append("%s -> %s" % [r_s, a_s])
+				changes.append({
+					"id": changes.size(),
+					"text": "%s -> %s" % [r_s, a_s],
+					"kind": "edit",
+					"diff_indices": PackedInt32Array([r_i, a_i]),
+				})
 		for idx in range(pair_count, removed.size()):
-			var r_only := removed[idx].strip_edges()
+			var r_only := String(removed[idx]["text"]).strip_edges()
 			if not r_only.is_empty():
-				items.append("- %s" % r_only)
+				changes.append({
+					"id": changes.size(),
+					"text": "- %s" % r_only,
+					"kind": "edit",
+					"diff_indices": PackedInt32Array([int(removed[idx]["idx"])]),
+				})
 		for idx in range(pair_count, added.size()):
-			var a_only := added[idx].strip_edges()
+			var a_only := String(added[idx]["text"]).strip_edges()
 			if not a_only.is_empty():
-				items.append("+ %s" % a_only)
+				changes.append({
+					"id": changes.size(),
+					"text": "+ %s" % a_only,
+					"kind": "edit",
+					"diff_indices": PackedInt32Array([int(added[idx]["idx"])]),
+				})
+
+
+static func _is_tscn_single_noise(trimmed_line: String) -> bool:
+	if trimmed_line.begins_with("language = "):
+		return true
+	if trimmed_line.begins_with("metadata/"):
+		return true
+	if trimmed_line.begins_with("unique_id = "):
+		return true
+	if trimmed_line.begins_with("uid = "):
+		return true
+	return false
+
+
+static func _is_tscn_pair_noise(key: String, old_val: String, new_val: String, old_ext: Dictionary, new_ext: Dictionary) -> bool:
+	if key.begins_with("metadata/"):
+		return true
+	if old_val.is_valid_float() and new_val.is_valid_float():
+		if absf(old_val.to_float() - new_val.to_float()) < 0.001:
+			return true
+	var d_old := _format_tscn_value(old_val, old_ext)
+	var d_new := _format_tscn_value(new_val, new_ext)
+	if d_old == d_new:
+		return true
+	return false
+
+
+static func _format_prop_key(key: String) -> String:
+	if key.begins_with("shader_parameter/"):
+		return key.substr("shader_parameter/".length())
+	return key
+
+
+static func _format_tscn_prop_line(line: String, ext_map: Dictionary) -> String:
+	var eq := line.find(" = ")
+	if eq == -1:
+		return line
+	var k := _format_prop_key(line.substr(0, eq).strip_edges())
+	var v := _format_tscn_value(line.substr(eq + 3).strip_edges(), ext_map)
+	return "%s = %s" % [k, v]
+
+
+static func _format_tscn_value(val: String, ext_map: Dictionary) -> String:
+	if val.begins_with("ExtResource(\"") and val.ends_with("\")"):
+		var eid := val.substr(13, val.length() - 15)
+		if ext_map.has(eid):
+			return String(ext_map[eid])
+	return val
+
+
+static func _collect_ext_resources(file_lines: PackedStringArray, out_map: Dictionary) -> void:
+	for raw_line in file_lines:
+		var line := raw_line.strip_edges()
+		if line.begins_with("[ext_resource "):
+			var eid := _extract_attr(line, "id=\"")
+			var rpath := _extract_attr(line, "path=\"")
+			if not eid.is_empty() and not rpath.is_empty():
+				out_map[eid] = rpath.get_file()
+		elif line.begins_with("[node ") or line.begins_with("[sub_resource "):
+			break
+
+
+static func _collect_ext_resources_from_diff(raw_diff: String, old_map: Dictionary, new_map: Dictionary) -> void:
+	for raw_line in raw_diff.split("\n"):
+		var line := raw_line.strip_edges(false, true)
+		if line.begins_with("-") and not line.begins_with("---"):
+			var body := line.substr(1).strip_edges()
+			if body.begins_with("[ext_resource "):
+				var eid := _extract_attr(body, "id=\"")
+				var rpath := _extract_attr(body, "path=\"")
+				if not eid.is_empty() and not rpath.is_empty():
+					old_map[eid] = rpath.get_file()
+		elif line.begins_with("+") and not line.begins_with("+++"):
+			var body2 := line.substr(1).strip_edges()
+			if body2.begins_with("[ext_resource "):
+				var eid2 := _extract_attr(body2, "id=\"")
+				var rpath2 := _extract_attr(body2, "path=\"")
+				if not eid2.is_empty() and not rpath2.is_empty():
+					new_map[eid2] = rpath2.get_file()
+	# Also mirror unchanged ext_resources from new_map into old_map if missing
+	for k in new_map.keys():
+		if not old_map.has(k):
+			old_map[k] = new_map[k]
+
+
+static func _collect_referenced_ext_ids(line: String, out_ids: Dictionary) -> void:
+	var pos := 0
+	while true:
+		var found := line.find("ExtResource(\"", pos)
+		if found == -1:
+			break
+		var start := found + 13
+		var end := line.find("\")", start)
+		if end == -1:
+			break
+		out_ids[line.substr(start, end - start)] = true
+		pos = end + 2
 
 
 static func _read_file_lines(abs_path: String) -> PackedStringArray:
@@ -285,6 +584,20 @@ static func _read_file_lines(abs_path: String) -> PackedStringArray:
 	var content := f.get_as_text()
 	f.close()
 	return content.split("\n")
+
+
+static func _parse_hunk_old_start(header: String) -> int:
+	var minus_idx := header.find("-")
+	if minus_idx == -1:
+		return 1
+	var rest := header.substr(minus_idx + 1)
+	var end_idx := rest.find(" ")
+	if end_idx != -1:
+		rest = rest.substr(0, end_idx)
+	var comma_idx := rest.find(",")
+	if comma_idx != -1:
+		rest = rest.substr(0, comma_idx)
+	return maxi(1, int(rest))
 
 
 static func _parse_hunk_new_start(header: String) -> int:
@@ -320,7 +633,7 @@ static func _format_tscn_section(header_line: String) -> String:
 		return name_val
 	var id_val := _extract_attr(header_line, "id=\"")
 	if header_line.begins_with("[sub_resource") and not type_val.is_empty():
-		return "SubResource %s (%s)" % [id_val, type_val]
+		return "%s (%s)" % [id_val, type_val]
 	if header_line.begins_with("[gd_scene"):
 		return "Scene Root"
 	return header_line.trim_prefix("[").trim_suffix("]")

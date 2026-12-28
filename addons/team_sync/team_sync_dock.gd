@@ -290,10 +290,15 @@ func refresh_status() -> void:
 
 	# Rebuild file checkboxes preserving prior checked states when possible
 	var prev_states := {}
+	var prev_change_states := {}
 	for entry in _file_checks:
 		var cb: CheckBox = entry["cb"]
 		if is_instance_valid(cb):
 			prev_states[entry["path"]] = cb.button_pressed
+		for ch_entry in entry.get("change_checks", []):
+			var ch_cb: CheckBox = ch_entry["cb"]
+			if is_instance_valid(ch_cb):
+				prev_change_states[String(entry["path"]) + "::" + String(ch_entry["text"])] = ch_cb.button_pressed
 
 	for c in _files_box.get_children():
 		c.queue_free()
@@ -333,7 +338,8 @@ func refresh_status() -> void:
 		var path := String(f["path"])
 		var code := String(f["code"])
 		var is_scene := bool(f["is_scene"])
-		var changes: PackedStringArray = f.get("changes", PackedStringArray())
+		var is_binary := bool(f.get("is_binary", false))
+		var changes: Array = f.get("changes", [])
 
 		var item_box := VBoxContainer.new()
 		item_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -345,7 +351,8 @@ func refresh_status() -> void:
 		item_box.add_child(row)
 
 		var cb := CheckBox.new()
-		cb.button_pressed = prev_states.get(path, _sort_rank(path, code) <= 3)
+		var file_checked := bool(prev_states.get(path, _sort_rank(path, code) <= 3))
+		cb.button_pressed = file_checked
 		cb.text = "[%s] %s" % [code, path]
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cb.clip_text = true
@@ -360,6 +367,15 @@ func refresh_status() -> void:
 			cb.modulate = Color(0.75, 0.78, 0.85)
 		row.add_child(cb)
 
+		if code != "NEW":
+			var rev_btn := Button.new()
+			rev_btn.text = "Revert"
+			rev_btn.tooltip_text = "Discard local changes in %s (click twice to confirm)" % path
+			rev_btn.modulate = Color(1.0, 0.72, 0.72)
+			rev_btn.pressed.connect(func() -> void: _on_revert_file_pressed(rev_btn, path))
+			row.add_child(rev_btn)
+
+		var change_checks: Array[Dictionary] = []
 		if not changes.is_empty():
 			var diff_margin := MarginContainer.new()
 			diff_margin.add_theme_constant_override(&"margin_left", 24)
@@ -371,21 +387,79 @@ func refresh_status() -> void:
 			diff_vbox.add_theme_constant_override(&"separation", 1)
 			diff_margin.add_child(diff_vbox)
 
-			for ch in changes:
-				var ch_lbl := Label.new()
-				ch_lbl.text = "• " + ch
-				ch_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				ch_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				ch_lbl.add_theme_font_size_override(&"font_size", 11)
-				if ch.begins_with("Added node:"):
-					ch_lbl.modulate = Color(0.62, 0.96, 0.72)
-				elif ch.begins_with("Removed node:"):
-					ch_lbl.modulate = Color(1.0, 0.58, 0.58)
+			for ch_item in changes:
+				var ch_text := String(ch_item.get("text", ""))
+				var ch_kind := String(ch_item.get("kind", "edit"))
+				var diff_indices: PackedInt32Array = ch_item.get("diff_indices", PackedInt32Array())
+				if diff_indices.is_empty() or code == "NEW" or is_binary:
+					var ch_lbl := Label.new()
+					ch_lbl.text = "• " + ch_text
+					ch_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+					ch_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					ch_lbl.add_theme_font_size_override(&"font_size", 11)
+					ch_lbl.modulate = Color(0.62, 0.96, 0.72) if ch_kind == "add_node" else Color(0.78, 0.88, 1.0)
+					diff_vbox.add_child(ch_lbl)
 				else:
-					ch_lbl.modulate = Color(0.78, 0.88, 1.0)
-				diff_vbox.add_child(ch_lbl)
+					var ch_cb := CheckBox.new()
+					var ch_key := path + "::" + ch_text
+					ch_cb.button_pressed = bool(prev_change_states.get(ch_key, file_checked))
+					ch_cb.text = ch_text
+					ch_cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+					ch_cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					ch_cb.add_theme_font_size_override(&"font_size", 11)
+					if ch_kind == "add_node":
+						ch_cb.modulate = Color(0.62, 0.96, 0.72)
+					elif ch_kind == "remove_node":
+						ch_cb.modulate = Color(1.0, 0.58, 0.58)
+					else:
+						ch_cb.modulate = Color(0.78, 0.88, 1.0)
+					diff_vbox.add_child(ch_cb)
+					change_checks.append({
+						"cb": ch_cb,
+						"text": ch_text,
+						"diff_indices": diff_indices,
+					})
+		elif code != "NEW" and not is_binary:
+			var empty_margin := MarginContainer.new()
+			empty_margin.add_theme_constant_override(&"margin_left", 24)
+			empty_margin.add_theme_constant_override(&"margin_bottom", 4)
+			item_box.add_child(empty_margin)
+			var empty_lbl := Label.new()
+			empty_lbl.text = "• Only Godot auto-formatting / IDs changed (use Revert to discard)"
+			empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			empty_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			empty_lbl.add_theme_font_size_override(&"font_size", 11)
+			empty_lbl.modulate = Color(0.68, 0.70, 0.76)
+			empty_margin.add_child(empty_lbl)
 
-		_file_checks.append({"path": path, "cb": cb, "is_scene": is_scene})
+		var entry_dict := {
+			"path": path,
+			"code": code,
+			"cb": cb,
+			"is_scene": is_scene,
+			"is_binary": is_binary,
+			"change_checks": change_checks,
+		}
+		cb.toggled.connect(func(on: bool) -> void:
+			for ce in entry_dict["change_checks"]:
+				var ccb: CheckBox = ce["cb"]
+				if is_instance_valid(ccb):
+					ccb.set_pressed_no_signal(on)
+		)
+		for ce in change_checks:
+			var ccb: CheckBox = ce["cb"]
+			ccb.toggled.connect(func(_on: bool) -> void:
+				var any_on := false
+				for ce2 in entry_dict["change_checks"]:
+					var c2: CheckBox = ce2["cb"]
+					if is_instance_valid(c2) and c2.button_pressed:
+						any_on = true
+						break
+				if is_instance_valid(cb):
+					cb.set_pressed_no_signal(any_on)
+			)
+
+		_file_checks.append(entry_dict)
 
 	if visible_files.size() > shown_cap:
 		var more_lbl := Label.new()
@@ -428,14 +502,47 @@ func _select_preset(mode: String) -> void:
 		if not is_instance_valid(cb):
 			continue
 		var p := String(entry["path"])
+		var target := false
 		if mode == "all":
-			cb.button_pressed = true
+			target = true
 		elif mode == "none":
-			cb.button_pressed = false
+			target = false
 		elif mode == "scenes":
-			cb.button_pressed = p.begins_with("Content/") or p.begins_with("addons/team_sync/") or p == "project.godot" or p == ".gitignore"
+			target = p.begins_with("Content/") or p.begins_with("addons/team_sync/") or p == "project.godot" or p == ".gitignore"
 		elif mode == "content":
-			cb.button_pressed = bool(entry["is_scene"])
+			target = bool(entry["is_scene"])
+		cb.button_pressed = target
+
+
+func _on_revert_file_pressed(btn: Button, rel_path: String) -> void:
+	if _busy or not is_instance_valid(btn):
+		return
+	if btn.text == "Revert":
+		btn.text = "Sure?"
+		btn.modulate = Color(1.0, 0.4, 0.4)
+		get_tree().create_timer(4.0).timeout.connect(func() -> void:
+			if is_instance_valid(btn) and btn.text == "Sure?":
+				btn.text = "Revert"
+				btn.modulate = Color(1.0, 0.72, 0.72)
+		)
+		return
+
+	_set_busy(true, "[color=#ff9999]Reverting %s...[/color]" % rel_path)
+	GitRunner.run_git_async(PackedStringArray(["checkout", "--", rel_path]), func(res: Dictionary) -> void:
+		_set_busy(false)
+		if res["ok"]:
+			_append_log("[color=#66ee88]Reverted %s[/color]" % rel_path)
+			var res_path := "res://" + rel_path
+			if res_path in EditorInterface.get_open_scenes():
+				_reload_updated_scenes(PackedStringArray([res_path]))
+			else:
+				var fs := EditorInterface.get_resource_filesystem()
+				if fs:
+					fs.scan()
+		else:
+			_append_log("[color=red]Revert failed:\n%s[/color]" % String(res["output"]))
+		refresh_status()
+	)
 
 
 func _on_save_config_pressed() -> void:
@@ -489,14 +596,33 @@ func _on_commit_and_submit_pressed() -> void:
 		_settings_btn.button_pressed = true
 		return
 
-	var selected := PackedStringArray()
+	var full_files := PackedStringArray()
+	var partial_files: Array[Dictionary] = []
 	for entry in _file_checks:
 		var cb: CheckBox = entry["cb"]
-		if is_instance_valid(cb) and cb.button_pressed:
-			selected.append(String(entry["path"]))
+		if not is_instance_valid(cb) or not cb.button_pressed:
+			continue
+		var fpath := String(entry["path"])
+		var ch_list: Array = entry.get("change_checks", [])
+		if ch_list.is_empty() or String(entry.get("code", "")) == "NEW" or bool(entry.get("is_binary", false)):
+			full_files.append(fpath)
+			continue
+		var sel_indices := PackedInt32Array()
+		var all_checked := true
+		for ce in ch_list:
+			var ccb: CheckBox = ce["cb"]
+			if is_instance_valid(ccb) and ccb.button_pressed:
+				sel_indices.append_array(ce["diff_indices"])
+			else:
+				all_checked = false
+		if all_checked:
+			full_files.append(fpath)
+		elif not sel_indices.is_empty():
+			partial_files.append({"path": fpath, "indices": sel_indices})
 
+	var total_selected := full_files.size() + partial_files.size()
 	var ahead := int(_repo_info.get("ahead", 0))
-	if selected.is_empty() and ahead == 0:
+	if total_selected == 0 and ahead == 0:
 		_append_log("[color=yellow]Nothing checked to commit or push.[/color]")
 		return
 
@@ -507,28 +633,50 @@ func _on_commit_and_submit_pressed() -> void:
 		msg = "Update Godot scenes"
 
 	var branch := String(_repo_info.get("branch", "master"))
-	var steps: Array = []
-	if not selected.is_empty():
-		var add_args := PackedStringArray(["add", "--"])
-		add_args.append_array(selected)
-		steps.append({"label": "Stage %d file(s)" % selected.size(), "args": add_args})
-		steps.append({"label": "Commit", "args": PackedStringArray(["commit", "-m", msg])})
-
-	# Pull rebase first if remote branch already exists so push won't reject
-	steps.append({"label": "Sync remote changes", "args": PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), "allow_fail": true})
-	steps.append({"label": "Push to origin/%s" % branch, "args": PackedStringArray(["push", "-u", "origin", branch])})
-
 	_set_busy(true, "[color=#ffcc66]Committing & submitting to origin/%s...[/color]" % branch)
-	GitRunner.run_sequence_async(steps, func(res: Dictionary) -> void:
-		_set_busy(false)
-		_append_log(String(res["log"]))
-		if res["ok"]:
-			_commit_edit.text = ""
-			_append_log("[color=#66ee88]Submitted! Teammate can now click 'Pull / Get Updates'.[/color]")
-		else:
-			_append_log("[color=red]Submit failed! Check log above (auth / conflict / remote URL).[/color]")
-		refresh_status()
+	WorkerThreadPool.add_task(func() -> void:
+		var logs := PackedStringArray()
+		var ok := true
+		if not full_files.is_empty():
+			var add_args := PackedStringArray(["add", "--"])
+			add_args.append_array(full_files)
+			var add_res := GitRunner.run_git(add_args, true)
+			logs.append("[Stage %d file(s)]\n%s" % [full_files.size(), String(add_res["output"]) if not String(add_res["output"]).is_empty() else "OK"])
+			if not add_res["ok"]:
+				ok = false
+		if ok and not partial_files.is_empty():
+			for pf in partial_files:
+				var p_res := GitRunner.stage_selected_changes(String(pf["path"]), pf["indices"])
+				logs.append("[Stage selected changes: %s]\n%s" % [String(pf["path"]), String(p_res["output"]) if not String(p_res["output"]).is_empty() else "OK"])
+				if not p_res["ok"]:
+					ok = false
+					break
+		if ok and total_selected > 0:
+			var c_res := GitRunner.run_git(PackedStringArray(["commit", "-m", msg]), true)
+			logs.append("[Commit]\n%s" % [String(c_res["output"]) if not String(c_res["output"]).is_empty() else "OK"])
+			if not c_res["ok"]:
+				ok = false
+		if ok:
+			var pull_res := GitRunner.run_git(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), true)
+			if not String(pull_res["output"]).is_empty():
+				logs.append("[Sync remote changes]\n%s" % String(pull_res["output"]))
+			var push_res := GitRunner.run_git(PackedStringArray(["push", "-u", "origin", branch]), true)
+			logs.append("[Push to origin/%s]\n%s" % [branch, String(push_res["output"]) if not String(push_res["output"]).is_empty() else "OK"])
+			if not push_res["ok"]:
+				ok = false
+		call_deferred("_on_commit_finished", {"ok": ok, "log": "\n".join(logs)})
 	)
+
+
+func _on_commit_finished(res: Dictionary) -> void:
+	_set_busy(false)
+	_append_log(String(res["log"]))
+	if res["ok"]:
+		_commit_edit.text = ""
+		_append_log("[color=#66ee88]Submitted! Teammate can now click 'Pull / Get Updates'.[/color]")
+	else:
+		_append_log("[color=red]Submit failed! Check log above (auth / conflict / remote URL).[/color]")
+	refresh_status()
 
 
 func _on_check_updates_pressed() -> void:
