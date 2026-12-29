@@ -3209,18 +3209,17 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -375.0
 offset_top = 4.052002
-offset_right = -42.0
+offset_right = -75.0
 offset_bottom = 53.051964
 grow_horizontal = 0
-scale = Vector2(0.9009009, 1)
-text = "MATTHE16546545"
+text = "MATTHE165"
 label_settings = SubResource("LabelSettings_h520i")
 horizontal_alignment = 2
 language = "en"
 script = ExtResource("13_erhac")
 UseMaxWidth = true
 MaxWidth = 300.0
-CustomText = "MATTHE16546545"
+CustomText = "MATTHE165"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="LastName_Mask" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/1stPartnershipGRP/PlayerName" unique_id=1857538700]
