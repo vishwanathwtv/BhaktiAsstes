@@ -3242,14 +3242,14 @@ offset_right = -110.76001
 offset_bottom = 67.0
 grow_horizontal = 0
 pivot_offset_ratio = Vector2(1, 0.5)
-text = "WADE"
+text = "WADE1"
 label_settings = SubResource("LabelSettings_vwqa2")
 horizontal_alignment = 2
 language = "en"
 script = ExtResource("13_erhac")
 UseMaxWidth = true
 MaxWidth = 300.0
-CustomText = "WADE"
+CustomText = "WADE1"
 metadata/_custom_type_script = "uid://06v5sblssabw"
 
 [node name="Line" type="ColorRect" parent="GfxAll/GfxPosition/BatMain/1stPartnershipGRP" unique_id=1152663607]
