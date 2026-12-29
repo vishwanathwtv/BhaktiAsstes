@@ -1164,16 +1164,20 @@ func _execute_commit_and_push(author_name: String, msg: String) -> void:
 					ok = false
 					break
 		if ok and total_selected > 0:
-			var author_flag := "%s <%s>" % [author_name, author_email]
-			var c_res := GitRunner.run_git(PackedStringArray(["commit", "--author=" + author_flag, "-m", msg]), true)
-			logs.append("[Commit by %s]\n%s" % [author_name, String(c_res["output"]) if not String(c_res["output"]).is_empty() else "OK"])
-			if not c_res["ok"]:
-				ok = false
+			var staged_check := GitRunner.run_git(PackedStringArray(["diff", "--cached", "--quiet"]), true)
+			if not staged_check["ok"]:
+				var author_flag := "%s <%s>" % [author_name, author_email]
+				var c_res := GitRunner.run_git(PackedStringArray(["commit", "--author=" + author_flag, "-m", msg]), true)
+				logs.append("[Commit by %s]\n%s" % [author_name, String(c_res["output"]) if not String(c_res["output"]).is_empty() else "OK"])
+				if not c_res["ok"]:
+					ok = false
+			else:
+				logs.append("[Commit] No net changes to commit; pushing pending commits.")
 		if ok:
-			var pull_res := GitRunner.run_git(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), true)
+			var pull_res := GitRunner.run_git_timeout(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), 90, true)
 			if not String(pull_res["output"]).is_empty():
 				logs.append("[Sync remote changes]\n%s" % String(pull_res["output"]))
-			var push_res := GitRunner.run_git(PackedStringArray(["push", "-u", "origin", branch]), true)
+			var push_res := GitRunner.run_git_timeout(PackedStringArray(["push", "-u", "origin", branch]), 120, true)
 			logs.append("[Push to origin/%s]\n%s" % [branch, String(push_res["output"]) if not String(push_res["output"]).is_empty() else "OK"])
 			if not push_res["ok"]:
 				ok = false

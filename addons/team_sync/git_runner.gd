@@ -381,7 +381,13 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 			}
 
 		var head_res := run_git(PackedStringArray(["rev-parse", "--verify", "HEAD"]), true)
-		if not head_res["ok"]:
+		var need_link: bool = not bool(head_res["ok"])
+		if not need_link:
+			var has_godot: bool = bool(run_git(PackedStringArray(["cat-file", "-e", "HEAD:project.godot"]), true)["ok"])
+			var has_base: bool = bool(run_git(PackedStringArray(["merge-base", "HEAD", "origin/" + target_branch]), true)["ok"])
+			if not has_godot and not has_base:
+				need_link = true
+		if need_link:
 			if step_cb.is_valid():
 				step_cb.call_deferred("Step 3/4: Local files GitHub se link ho rahi hain...")
 			run_git(PackedStringArray(["update-ref", "refs/heads/" + target_branch, "origin/" + target_branch]), true)
