@@ -5,7 +5,8 @@ extends RefCounted
 ## Runs all commands scoped to the project root (ProjectSettings.globalize_path("res://")).
 
 
-const PORTABLE_GIT_URL := "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-busybox-64-bit.zip"
+const PORTABLE_GIT_URL := "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip"
+const PORTABLE_GIT_VER := "2.56.1.2-full"
 
 static var _cached_git_exe: String = ""
 
@@ -28,10 +29,17 @@ static func get_git_exe() -> String:
 			return _cached_git_exe
 		_cached_git_exe = ""
 
-	var portable := get_portable_git_dir() + "/cmd/git.exe"
-	if FileAccess.file_exists(portable):
-		_cached_git_exe = portable
-		return _cached_git_exe
+	var portable_dir := get_portable_git_dir()
+	var portable := portable_dir + "/cmd/git.exe"
+	var ver_file := portable_dir + "/.team_sync_ver"
+	if FileAccess.file_exists(portable) and FileAccess.file_exists(ver_file):
+		var vf := FileAccess.open(ver_file, FileAccess.READ)
+		var vstr := vf.get_as_text().strip_edges() if vf != null else ""
+		if vf != null:
+			vf.close()
+		if vstr == PORTABLE_GIT_VER:
+			_cached_git_exe = portable
+			return _cached_git_exe
 
 	var bundled := get_repo_root() + "/addons/team_sync/git/cmd/git.exe"
 	if FileAccess.file_exists(bundled):
@@ -66,6 +74,7 @@ static func run_git(args: PackedStringArray, trim_leading: bool = false) -> Dict
 	var exe := get_git_exe()
 	if exe.is_empty():
 		return {"ok": false, "code": -1, "output": "Git executable not found."}
+	OS.set_environment("GIT_TERMINAL_PROMPT", "0")
 	var full_args := PackedStringArray(["-C", get_repo_root()])
 	full_args.append_array(args)
 	var out := []
@@ -77,6 +86,60 @@ static func run_git(args: PackedStringArray, trim_leading: bool = false) -> Dict
 		"ok": code == 0,
 		"code": code,
 		"output": text,
+	}
+
+
+static func run_git_timeout(args: PackedStringArray, timeout_sec: int = 90, trim_leading: bool = true) -> Dictionary:
+	var exe := get_git_exe()
+	if exe.is_empty():
+		return {"ok": false, "code": -1, "output": "Git executable not found."}
+	OS.set_environment("GIT_TERMINAL_PROMPT", "0")
+	var full_args := PackedStringArray(["-C", get_repo_root()])
+	full_args.append_array(args)
+	if not OS.has_method(&"execute_with_pipe"):
+		return run_git(args, trim_leading)
+
+	var pipe_info: Dictionary = OS.execute_with_pipe(exe, full_args, false)
+	var stdio: FileAccess = pipe_info.get("stdio", null)
+	var stderr: FileAccess = pipe_info.get("stderr", null)
+	var pid := int(pipe_info.get("pid", -1))
+	if pid <= 0:
+		return {"ok": false, "code": -1, "output": "Could not start git process."}
+
+	var out_bytes := PackedByteArray()
+	var err_bytes := PackedByteArray()
+	var start_ms := Time.get_ticks_msec()
+	var limit_ms := timeout_sec * 1000
+	var timed_out := false
+
+	while OS.is_process_running(pid):
+		if stdio != null and stdio.get_length() > 0:
+			out_bytes.append_array(stdio.get_buffer(stdio.get_length()))
+		if stderr != null and stderr.get_length() > 0:
+			err_bytes.append_array(stderr.get_buffer(stderr.get_length()))
+		if Time.get_ticks_msec() - start_ms > limit_ms:
+			timed_out = true
+			OS.kill(pid)
+			break
+		OS.delay_msec(40)
+
+	if stdio != null and stdio.get_length() > 0:
+		out_bytes.append_array(stdio.get_buffer(stdio.get_length()))
+	if stderr != null and stderr.get_length() > 0:
+		err_bytes.append_array(stderr.get_buffer(stderr.get_length()))
+
+	var code := -1 if timed_out else OS.get_process_exit_code(pid)
+	var combined := out_bytes.get_string_from_utf8()
+	var err_txt := err_bytes.get_string_from_utf8()
+	if not err_txt.is_empty():
+		combined = (combined + "\n" + err_txt) if not combined.is_empty() else err_txt
+	if timed_out:
+		combined += "\nTimed out after %d seconds." % timeout_sec
+	return {
+		"ok": (not timed_out) and code == 0,
+		"code": code,
+		"timed_out": timed_out,
+		"output": combined.strip_edges(trim_leading, true),
 	}
 
 
@@ -137,6 +200,14 @@ static func extract_portable_git_zip(zip_path: String) -> Dictionary:
 		return {"ok": false, "error": "ZIP open failed (err %d)" % err}
 
 	var dest_root := get_portable_git_dir()
+	var cred_backup := ""
+	var cred_path := dest_root + "/.git-credentials"
+	if FileAccess.file_exists(cred_path):
+		var cf := FileAccess.open(cred_path, FileAccess.READ)
+		if cf != null:
+			cred_backup = cf.get_as_text()
+			cf.close()
+
 	DirAccess.make_dir_recursive_absolute(dest_root)
 	var count := 0
 	for entry in reader.get_files():
@@ -160,6 +231,17 @@ static func extract_portable_git_zip(zip_path: String) -> Dictionary:
 		count += 1
 
 	reader.close()
+	if not cred_backup.is_empty():
+		var wf := FileAccess.open(cred_path, FileAccess.WRITE)
+		if wf != null:
+			wf.store_string(cred_backup)
+			wf.close()
+
+	var vf := FileAccess.open(dest_root + "/.team_sync_ver", FileAccess.WRITE)
+	if vf != null:
+		vf.store_string(PORTABLE_GIT_VER)
+		vf.close()
+
 	clear_git_exe_cache()
 	if not FileAccess.file_exists(dest_root + "/cmd/git.exe"):
 		return {"ok": false, "error": "Extracted %d files, but cmd/git.exe missing." % count}
@@ -228,16 +310,19 @@ static func save_git_token(url: String, token: String) -> bool:
 	return cfg_res["ok"]
 
 
-static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String, token: String = "") -> Dictionary:
+static func setup_and_link_repo(url: String, default_branch: String, uname: String, uemail: String, token: String = "", step_cb: Callable = Callable()) -> Dictionary:
 	var logs := PackedStringArray()
 	var ok := true
 	if not is_git_installed():
 		return {
 			"ok": false,
 			"status": "no_git",
-			"message": "Git is NOT installed on this PC. Install Git for Windows (git-scm.com) and restart Godot.",
-			"log": "Git is not installed on this PC.",
+			"message": "Portable Git ready nahi hai. Dobara Connect click karein.",
+			"log": "Git executable not found.",
 		}
+
+	if step_cb.is_valid():
+		step_cb.call_deferred("Step 1/4: Git repository link ho raha hai...")
 
 	if not has_git_repo():
 		var init_res := run_git(PackedStringArray(["init"]), true)
@@ -277,11 +362,13 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 
 	if not token.strip_edges().is_empty():
 		var saved_tok := save_git_token(url, token)
-		logs.append("[Save GitHub Token]\n%s" % ("Saved to Windows Credential Manager" if saved_tok else "Could not save via credential helper"))
+		logs.append("[Save GitHub Token]\n%s" % ("Saved locally in Godot userdata" if saved_tok else "Could not save token"))
 
 	var target_branch := default_branch if not default_branch.is_empty() else "main"
 	if ok and not url.is_empty():
-		var fetch_res := run_git(PackedStringArray(["fetch", "origin", target_branch]), true)
+		if step_cb.is_valid():
+			step_cb.call_deferred("Step 2/4: GitHub se project data fetch ho raha hai...")
+		var fetch_res := run_git_timeout(PackedStringArray(["fetch", "origin", target_branch]), 120, true)
 		logs.append("[Fetch origin/%s]\n%s" % [target_branch, String(fetch_res["output"]) if not String(fetch_res["output"]).is_empty() else "OK"])
 		if not fetch_res["ok"]:
 			var f_err := String(fetch_res["output"]).to_lower()
@@ -289,22 +376,28 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 			return {
 				"ok": false,
 				"status": st,
-				"message": "GitHub login/fetch failed. Browser popup me sign in karein ya GitHub Token daalein.",
+				"message": "GitHub fetch failed (%s). Internet ya GitHub Token check karein." % ("Timed out" if fetch_res.get("timed_out", false) else "Auth/Network"),
 				"log": "\n".join(logs),
 			}
 
 		var head_res := run_git(PackedStringArray(["rev-parse", "--verify", "HEAD"]), true)
 		if not head_res["ok"]:
+			if step_cb.is_valid():
+				step_cb.call_deferred("Step 3/4: Local files GitHub se link ho rahi hain...")
+			run_git(PackedStringArray(["update-ref", "refs/heads/" + target_branch, "origin/" + target_branch]), true)
+			run_git(PackedStringArray(["symbolic-ref", "HEAD", "refs/heads/" + target_branch]), true)
 			var gitignore_path := get_repo_root() + "/.gitignore"
 			if not FileAccess.file_exists(gitignore_path):
 				run_git(PackedStringArray(["checkout", "origin/" + target_branch, "--", ".gitignore"]), true)
-			var reset_res := run_git(PackedStringArray(["reset", "--mixed", "origin/" + target_branch]), true)
-			logs.append("[Link to origin/%s]\n%s" % [target_branch, String(reset_res["output"]) if not String(reset_res["output"]).is_empty() else "OK"])
+			var reset_res := run_git(PackedStringArray(["reset", "--mixed", "HEAD"]), true)
+			logs.append("[Link to origin/%s]\n%s" % [target_branch, "Linked to origin/" + target_branch if reset_res["ok"] else String(reset_res["output"])])
 			if reset_res["ok"]:
 				run_git(PackedStringArray(["branch", "-u", "origin/" + target_branch, target_branch]), true)
 
-		# Verify push (write) permission without modifying GitHub
-		var dry_res := run_git(PackedStringArray(["push", "--dry-run", "origin", target_branch]), true)
+		if step_cb.is_valid():
+			step_cb.call_deferred("Step 4/4: GitHub Push access verify ho raha hai (browser login aaye to Sign In karein)...")
+		# Verify push (write) permission without modifying GitHub (60s timeout)
+		var dry_res := run_git_timeout(PackedStringArray(["push", "--dry-run", "origin", target_branch]), 60, true)
 		var dry_out := String(dry_res["output"])
 		logs.append("[Verify Push Access]\n%s" % (dry_out if not dry_out.is_empty() else "OK"))
 		if not dry_res["ok"]:
@@ -319,7 +412,7 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 			return {
 				"ok": false,
 				"status": "auth_failed",
-				"message": "GitHub sign-in verify nahi hua. Browser popup me login karein ya GitHub Token paste karein.",
+				"message": "GitHub login verify nahi hua (%s). Get Token click karke Token paste karein aur dubara Connect click karein." % ("Timed out" if dry_res.get("timed_out", false) else "Auth needed"),
 				"log": "\n".join(logs),
 			}
 

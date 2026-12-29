@@ -891,10 +891,16 @@ func _on_save_config_pressed() -> void:
 
 	_show_setup_status("GitHub se connect aur verify ho raha hai... (browser popup aaye to Sign In karein)", Color(0.65, 0.88, 1.0))
 	_set_busy(true, "[color=#88ccff]Connecting & verifying GitHub...[/color]")
+	var step_cb := Callable(self, "_on_setup_step")
 	WorkerThreadPool.add_task(func() -> void:
-		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok)
+		var res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok, step_cb)
 		call_deferred("_on_save_config_finished", res, url)
 	)
+
+
+func _on_setup_step(msg: String) -> void:
+	_show_setup_status(msg, Color(0.65, 0.88, 1.0))
+	_append_log("[color=#99bbff]%s[/color]" % msg)
 
 
 func _download_portable_git_then_connect(url: String, default_branch: String, uname: String, uemail: String, tok: String) -> void:
@@ -918,8 +924,9 @@ func _download_portable_git_then_connect(url: String, default_branch: String, un
 	)
 	add_child(timer)
 
-	_show_setup_status("Portable Git download start ho raha hai (~46 MB, PC me kuch install nahi hoga)...", Color(0.65, 0.88, 1.0))
+	_show_setup_status("Portable Git download start ho raha hai (~50 MB, PC me kuch install nahi hoga)...", Color(0.65, 0.88, 1.0))
 	_set_busy(true, "[color=#88ccff]Downloading Portable Git inside Godot (no PC install)...[/color]")
+	var step_cb := Callable(self, "_on_setup_step")
 
 	http.request_completed.connect(func(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
 		if is_instance_valid(timer):
@@ -937,7 +944,7 @@ func _download_portable_git_then_connect(url: String, default_branch: String, un
 			_append_log("[color=red]%s[/color]" % err_msg)
 			return
 
-		_show_setup_status("Portable Git extract & connect ho raha hai...", Color(0.65, 0.88, 1.0))
+		_show_setup_status("Portable Git extract ho raha hai...", Color(0.65, 0.88, 1.0))
 		WorkerThreadPool.add_task(func() -> void:
 			var ext_res := GitRunner.extract_portable_git_zip(zip_path)
 			DirAccess.remove_absolute(zip_path)
@@ -950,7 +957,7 @@ func _download_portable_git_then_connect(url: String, default_branch: String, un
 				}
 				call_deferred("_on_save_config_finished", fail, url)
 				return
-			var link_res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok)
+			var link_res := GitRunner.setup_and_link_repo(url, default_branch, uname, uemail, tok, step_cb)
 			call_deferred("_on_save_config_finished", link_res, url)
 		)
 	)
