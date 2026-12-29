@@ -430,6 +430,57 @@ static func setup_and_link_repo(url: String, default_branch: String, uname: Stri
 	}
 
 
+static func abort_unfinished_ops() -> void:
+	var git_dir := get_repo_root() + "/.git"
+	if DirAccess.dir_exists_absolute(git_dir + "/rebase-merge") or DirAccess.dir_exists_absolute(git_dir + "/rebase-apply"):
+		run_git(PackedStringArray(["rebase", "--abort"]), true)
+	if FileAccess.file_exists(git_dir + "/MERGE_HEAD"):
+		run_git(PackedStringArray(["merge", "--abort"]), true)
+
+
+static func safe_backup_and_reset_to_remote(branch: String) -> Dictionary:
+	abort_unfinished_ops()
+	var backup_dir := ProjectSettings.globalize_path("user://team_sync_backup/" + str(Time.get_unix_time_from_system())).rstrip("/\\")
+	var backed_up := 0
+	var status_res := run_git(PackedStringArray(["status", "--porcelain=v1", "-uall"]), false)
+	if status_res["ok"] and not String(status_res["output"]).is_empty():
+		var root := get_repo_root()
+		for raw_line in String(status_res["output"]).split("\n", false):
+			var line := raw_line.strip_edges(false, true)
+			if line.length() < 4:
+				continue
+			var rel := line.substr(3).strip_edges()
+			if rel.begins_with("\"") and rel.ends_with("\"") and rel.length() >= 2:
+				rel = rel.substr(1, rel.length() - 2)
+			var src := root + "/" + rel
+			if FileAccess.file_exists(src):
+				var dst := backup_dir + "/" + rel
+				DirAccess.make_dir_recursive_absolute(dst.get_base_dir())
+				var rf := FileAccess.open(src, FileAccess.READ)
+				if rf != null:
+					var data := rf.get_buffer(rf.get_length())
+					rf.close()
+					var wf := FileAccess.open(dst, FileAccess.WRITE)
+					if wf != null:
+						wf.store_buffer(data)
+						wf.close()
+						backed_up += 1
+
+	var fetch_res := run_git_timeout(PackedStringArray(["fetch", "origin", branch]), 120, true)
+	if not fetch_res["ok"]:
+		return {"ok": false, "log": "[Fetch failed]\n" + String(fetch_res["output"]), "backup_dir": backup_dir, "backed_up": backed_up}
+
+	run_git(PackedStringArray(["checkout", "-B", branch]), true)
+	var reset_res := run_git(PackedStringArray(["reset", "--hard", "origin/" + branch]), true)
+	run_git(PackedStringArray(["branch", "-u", "origin/" + branch, branch]), true)
+	return {
+		"ok": reset_res["ok"],
+		"log": "[Sync to origin/%s]\n%s" % [branch, String(reset_res["output"])],
+		"backup_dir": backup_dir,
+		"backed_up": backed_up,
+	}
+
+
 static func inspect_repo() -> Dictionary:
 	var shared := load_shared_config()
 	var default_remote := String(shared.get("remote_url", ""))

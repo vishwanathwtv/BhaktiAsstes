@@ -46,6 +46,9 @@ var _dialog_author_edit: LineEdit
 var _dialog_msg_edit: LineEdit
 var _pull_dialog: AcceptDialog
 var _pull_summary_rtl: RichTextLabel
+var _pull_conflict_dialog: ConfirmationDialog
+var _pull_conflict_lbl: Label
+var _conflict_branch: String = "main"
 var _pending_commit: Dictionary = {}
 
 
@@ -1276,17 +1279,22 @@ func _on_pull_updates_pressed() -> void:
 	_set_busy(true, "[color=#66ee88]Pulling updates from origin/%s...[/color]" % branch)
 	WorkerThreadPool.add_task(func() -> void:
 		var logs := PackedStringArray()
-		var fetch_res := GitRunner.run_git(PackedStringArray(["fetch", "origin"]), true)
+		GitRunner.abort_unfinished_ops()
+		var fetch_res := GitRunner.run_git_timeout(PackedStringArray(["fetch", "origin"]), 120, true)
 		logs.append("[Fetch origin]\n%s" % (String(fetch_res["output"]) if not String(fetch_res["output"]).is_empty() else "OK"))
 		if not fetch_res["ok"]:
-			call_deferred("_on_pull_finished", {"ok": false, "log": "\n".join(logs), "incoming": [], "open_before": open_before})
+			call_deferred("_on_pull_finished", {"ok": false, "log": "\n".join(logs), "err": String(fetch_res["output"]), "branch": branch, "incoming": [], "open_before": open_before})
 			return
 		var incoming := GitRunner.get_incoming_commits(branch, 10)
-		var pull_res := GitRunner.run_git(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), true)
+		var pull_res := GitRunner.run_git_timeout(PackedStringArray(["pull", "--rebase", "--autostash", "origin", branch]), 120, true)
 		logs.append("[Pull & rebase]\n%s" % (String(pull_res["output"]) if not String(pull_res["output"]).is_empty() else "OK"))
+		if not pull_res["ok"]:
+			GitRunner.abort_unfinished_ops()
 		call_deferred("_on_pull_finished", {
 			"ok": pull_res["ok"],
 			"log": "\n".join(logs),
+			"err": String(pull_res["output"]),
+			"branch": branch,
 			"incoming": incoming,
 			"open_before": open_before,
 		})
@@ -1307,7 +1315,55 @@ func _on_pull_finished(res: Dictionary) -> void:
 		else:
 			_append_log("[color=#66ee88]Already up to date & scenes synced![/color]")
 	else:
-		_append_log("[color=red]Pull had conflicts or failed. Resolve conflicts or check credentials.[/color]")
+		_append_log("[color=red]Pull had conflicts or failed. See popup to sync cleanly.[/color]")
+		_show_pull_conflict_dialog(String(res.get("branch", "main")), String(res.get("err", "")))
+	refresh_status()
+
+
+func _show_pull_conflict_dialog(branch: String, err_text: String) -> void:
+	_conflict_branch = branch
+	if _pull_conflict_dialog == null:
+		_pull_conflict_dialog = ConfirmationDialog.new()
+		_pull_conflict_dialog.title = "Pull Conflict / Sync Issue"
+		_pull_conflict_dialog.ok_button_text = "Backup & Use GitHub Latest"
+		_pull_conflict_dialog.min_size = Vector2i(460, 220)
+		_pull_conflict_lbl = Label.new()
+		_pull_conflict_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_pull_conflict_lbl.custom_minimum_size = Vector2(430, 140)
+		_pull_conflict_dialog.add_child(_pull_conflict_lbl)
+		_pull_conflict_dialog.confirmed.connect(func() -> void: _on_confirm_backup_and_reset(_conflict_branch))
+		add_child(_pull_conflict_dialog)
+
+	var short_err := err_text.strip_edges()
+	if short_err.length() > 350:
+		short_err = short_err.substr(0, 350) + "..."
+	_pull_conflict_lbl.text = "Aapki local files aur GitHub ke naye updates me conflict hai:\n\n%s\n\n'Backup & Use GitHub Latest' dabane par aapki local edits safely backup ho jayengi aur GitHub ka latest project sync ho jayega." % short_err
+	_pull_conflict_dialog.popup_centered()
+
+
+func _on_confirm_backup_and_reset(branch: String) -> void:
+	if _busy:
+		return
+	var open_before: PackedStringArray = EditorInterface.get_open_scenes()
+	_set_busy(true, "[color=#88ccff]Backing up local edits & syncing to GitHub latest...[/color]")
+	WorkerThreadPool.add_task(func() -> void:
+		var res := GitRunner.safe_backup_and_reset_to_remote(branch)
+		call_deferred("_on_backup_reset_finished", res, open_before)
+	)
+
+
+func _on_backup_reset_finished(res: Dictionary, open_before: PackedStringArray) -> void:
+	_set_busy(false)
+	_append_log(String(res.get("log", "")))
+	var cnt := int(res.get("backed_up", 0))
+	var bdir := String(res.get("backup_dir", ""))
+	if cnt > 0:
+		_append_log("[color=#ffcc66]Backed up %d local file(s) to: %s[/color]" % [cnt, bdir])
+	if res.get("ok", false):
+		_reload_updated_scenes(open_before)
+		_append_log("[color=#66ee88]Synced to GitHub latest & reloaded scenes![/color]")
+	else:
+		_append_log("[color=red]Sync failed. Check Setup / internet / credentials.[/color]")
 	refresh_status()
 
 
